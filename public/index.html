@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1b3a">
 <style>
-:root{--card:#fffaf0;--ink:#3b1d1d;--red:#c8102e;--gold:#f5c542;--green:#1c7c4a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--card:#fffaf0;--ink:#3b1d1d;--red:#c8102e;--gold:#f5c542;--green:#1c7c4a;color-scheme:dark}
 html{height:100%}
 body{margin:0;height:100%;overflow:hidden;color:#fff;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at 50% 20%,#1d3a73,#0b1b3a 55%,#120a24);touch-action:none;user-select:none}
 #stage,#snow{position:fixed;inset:0;width:100%;height:100%}
@@ -62,6 +62,7 @@ if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||'Có l
 function setHint(){const n=DATA.length;$('hint').textContent=(EDIT?'Bấm vào thân cây để thêm quả cầu · ':'Chạm vào quả cầu để xem lời tri ân · ')+'kéo để xoay'+(n?` · ${n} người quyên góp`:' · chưa có quả cầu nào')}
 
 /* ---------- 3D ---------- */
+if(typeof THREE==='undefined'){$('hint').textContent='Không tải được thư viện 3D (kiểm tra kết nối mạng)';throw new Error('Missing THREE')}
 const cv=$('stage'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);
@@ -121,7 +122,7 @@ $('dice').onclick=newWish;$('fc').onclick=()=>$('form').classList.remove('show')
 $('fs').onclick=async()=>{const n=$('fn').value.trim();if(!n){toast('Vui lòng nhập tên');return}
 try{sync(await(await api('POST','/api/orbs',{n,t:$('ft').value.trim()||fill(pick(THX),n),w:$('fw').value.trim()||fill(pick(WISH),n),c:pick(COL),p:pending})).json());
 $('form').classList.remove('show');chime();toast('Đã thêm quả cầu')}catch(e){toast(e.message)}};
-$('bak').onclick=async()=>{try{const b=await(await api('GET','/api/export')).blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='orbs-backup.json';a.click()}catch(e){toast(e.message)}};
+$('bak').onclick=async()=>{try{const b=await(await api('GET','/api/export')).blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='orbs-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(e){toast(e.message)}};
 
 /* ---------- Kết nối server ---------- */
 (async function init(){
@@ -142,16 +143,18 @@ function drawSnow(t){const c=$('snow'),g=c.getContext('2d');g.clearRect(0,0,c.wi
 sn.forEach(f=>{f.y+=f.v/c.height*1.4;if(f.y>1)f.y=0;const x=(f.x+Math.sin(t/1500+f.s)*.01)*c.width;g.beginPath();g.arc(x,f.y*c.height,f.r,0,7);g.fill()})}
 /* ---------- Nhạc (Jingle Bells, tự tổng hợp) ---------- */
 let ac=null,on=false,tm=null,master=null;
+const musicOscs=new Set();
 const SEQ=[[4,1],[4,1],[4,2],[4,1],[4,1],[4,2],[4,1],[7,1],[0,1.5],[2,.5],[4,4],[5,1],[5,1],[5,1.5],[5,.5],[5,1],[4,1],[4,1],[4,.5],[4,.5],[4,1],[2,1],[2,1],[4,1],[2,2],[7,2]];
-function note(f,t,d,type,v){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+function note(f,t,d,type,v,track){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);if(track){musicOscs.add(o);o.onended=()=>musicOscs.delete(o)}o.start(t);o.stop(t+d+.05)}
+function stopOscs(){for(const o of musicOscs){try{o.stop();o.disconnect()}catch{}}musicOscs.clear()}
 function loop(){if(!on)return;let t=ac.currentTime+.1;const B=.4;
-SEQ.forEach(([n,d])=>{const f=261.63*Math.pow(2,n/12);note(f,t,d*B*.95,'triangle',.18);note(f*2,t,d*B*.5,'sine',.05);t+=d*B});
+SEQ.forEach(([n,d])=>{const f=261.63*Math.pow(2,n/12);note(f,t,d*B*.95,'triangle',.18,true);note(f*2,t,d*B*.5,'sine',.05,true);t+=d*B});
 tm=setTimeout(loop,(t-ac.currentTime+1.2)*1000)}
-function startMusic(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.5;master.connect(ac.destination);on=true;loop();$('mus').textContent='🔊 Tắt nhạc'}catch(e){}}
+function startMusic(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();master=ac.createGain();master.gain.value=.5;master.connect(ac.destination);on=true;loop();$('mus').textContent='🔊 Tắt nhạc'}catch(e){}}
 $('mus').onclick=e=>{e.stopPropagation();if(!ac){startMusic();return}
-on=!on;clearTimeout(tm);if(on){ac.resume();master.gain.value=.5;loop()}else{master.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>ac.suspend(),300)}
+on=!on;clearTimeout(tm);if(on){ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(.5,ac.currentTime);stopOscs();loop()}else{master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(0,ac.currentTime,.03);setTimeout(()=>{if(!on){stopOscs();ac.suspend()}},150)}
 $('mus').textContent=on?'🔊 Tắt nhạc':'🔇 Bật nhạc'};
-function chime(){if(!ac||!on)return;const t=ac.currentTime;[784,988,1319,1568].forEach((f,i)=>note(f,t+i*.07,.5,'sine',.15))}
+function chime(){if(!ac||!on)return;const t=ac.currentTime;[784,988,1319,1568].forEach((f,i)=>note(f,t+i*.07,.5,'sine',.15,false))}
 /* ---------- Vòng lặp ---------- */
 function frame(t){requestAnimationFrame(frame);
 if(ptrs.size===0){idle++;if(idle>120)auto=true}

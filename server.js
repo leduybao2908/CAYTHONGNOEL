@@ -5,13 +5,33 @@ const crypto = require('crypto');
 
 const PORT = process.env.PORT || 3000;
 const DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
+
+// Nạp biến môi trường từ file .env nếu có (không ghi đè biến đã đặt sẵn)
+try {
+  const envPath = path.join(__dirname, '.env');
+  if (fs.existsSync(envPath)) {
+    for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+      const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+      if (m && process.env[m[1]] === undefined) {
+        process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
+      }
+    }
+  }
+} catch { /* bỏ qua nếu không đọc được .env */ }
+
 const TOKEN = process.env.EDIT_TOKEN;
-if (!TOKEN) { console.error('Thiếu biến môi trường EDIT_TOKEN'); process.exit(1); }
+if (!TOKEN) {
+  console.error('Thiếu biến môi trường EDIT_TOKEN. Hãy đặt EDIT_TOKEN hoặc tạo file .env (xem .env.example).');
+  process.exit(1);
+}
 
 fs.mkdirSync(DIR, { recursive: true });
 const FILE = path.join(DIR, 'orbs.json');
 let orbs = [];
-try { orbs = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch { /* lần chạy đầu tiên */ }
+try {
+  const parsed = JSON.parse(fs.readFileSync(FILE, 'utf8'));
+  if (Array.isArray(parsed)) orbs = parsed;
+} catch { /* lần chạy đầu tiên */ }
 
 function persist() {
   const tmp = FILE + '.tmp';
@@ -20,9 +40,20 @@ function persist() {
 }
 
 const clients = new Set();
+function safeWrite(client, msg) {
+  if (client.res.writableEnded || client.res.destroyed) {
+    client.cleanup();
+    return;
+  }
+  try {
+    client.res.write(msg);
+  } catch {
+    client.cleanup();
+  }
+}
 function broadcast() {
   const msg = `data: ${JSON.stringify(orbs)}\n\n`;
-  clients.forEach(res => res.write(msg));
+  for (const client of [...clients]) safeWrite(client, msg);
 }
 
 function auth(req, res, next) {
@@ -42,10 +73,19 @@ app.get('/api/orbs', (req, res) => res.json(orbs));
 app.get('/api/stream', (req, res) => {
   res.set({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
   res.flushHeaders();
-  res.write(`data: ${JSON.stringify(orbs)}\n\n`);
-  clients.add(res);
-  const hb = setInterval(() => res.write(':hb\n\n'), 25000);
-  req.on('close', () => { clearInterval(hb); clients.delete(res); });
+  let hb = null;
+  const client = {
+    res,
+    cleanup() {
+      if (hb) { clearInterval(hb); hb = null; }
+      clients.delete(client);
+    }
+  };
+  clients.add(client);
+  safeWrite(client, `data: ${JSON.stringify(orbs)}\n\n`);
+  hb = setInterval(() => safeWrite(client, ':hb\n\n'), 25000);
+  res.on('close', client.cleanup);
+  res.on('error', client.cleanup);
 });
 
 // Cần mã chỉnh sửa
