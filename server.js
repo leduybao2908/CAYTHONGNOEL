@@ -5,33 +5,15 @@ const crypto = require('crypto');
 
 const PORT = process.env.PORT || 3000;
 const DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
-
-// Nạp biến môi trường từ file .env nếu có (không ghi đè biến đã đặt sẵn)
-try {
-  const envPath = path.join(__dirname, '.env');
-  if (fs.existsSync(envPath)) {
-    for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
-      const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
-      if (m && process.env[m[1]] === undefined) {
-        process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
-      }
-    }
-  }
-} catch { /* bỏ qua nếu không đọc được .env */ }
-
 const TOKEN = process.env.EDIT_TOKEN;
-if (!TOKEN) {
-  console.error('Thiếu biến môi trường EDIT_TOKEN. Hãy đặt EDIT_TOKEN hoặc tạo file .env (xem .env.example).');
-  process.exit(1);
-}
+if (!TOKEN) { console.error('Thiếu biến môi trường EDIT_TOKEN'); process.exit(1); }
 
 fs.mkdirSync(DIR, { recursive: true });
 const FILE = path.join(DIR, 'orbs.json');
+const IMG = path.join(DIR, 'img');
+const MUSIC = path.join(DIR, 'music.bin');
 let orbs = [];
-try {
-  const parsed = JSON.parse(fs.readFileSync(FILE, 'utf8'));
-  if (Array.isArray(parsed)) orbs = parsed;
-} catch { /* lần chạy đầu tiên */ }
+try { orbs = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch { /* lần chạy đầu tiên */ }
 
 function persist() {
   const tmp = FILE + '.tmp';
@@ -40,20 +22,9 @@ function persist() {
 }
 
 const clients = new Set();
-function safeWrite(client, msg) {
-  if (client.res.writableEnded || client.res.destroyed) {
-    client.cleanup();
-    return;
-  }
-  try {
-    client.res.write(msg);
-  } catch {
-    client.cleanup();
-  }
-}
 function broadcast() {
   const msg = `data: ${JSON.stringify(orbs)}\n\n`;
-  for (const client of [...clients]) safeWrite(client, msg);
+  clients.forEach(res => res.write(msg));
 }
 
 function auth(req, res, next) {
@@ -66,26 +37,17 @@ function auth(req, res, next) {
 const str = (v, max) => typeof v === 'string' ? v.trim().slice(0, max) : '';
 
 const app = express();
-app.use(express.json({ limit: '20kb' }));
+app.use(express.json({ limit: '900kb' }));
 
 // Công khai: ai cũng xem được
 app.get('/api/orbs', (req, res) => res.json(orbs));
 app.get('/api/stream', (req, res) => {
   res.set({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
   res.flushHeaders();
-  let hb = null;
-  const client = {
-    res,
-    cleanup() {
-      if (hb) { clearInterval(hb); hb = null; }
-      clients.delete(client);
-    }
-  };
-  clients.add(client);
-  safeWrite(client, `data: ${JSON.stringify(orbs)}\n\n`);
-  hb = setInterval(() => safeWrite(client, ':hb\n\n'), 25000);
-  res.on('close', client.cleanup);
-  res.on('error', client.cleanup);
+  res.write(`data: ${JSON.stringify(orbs)}\n\n`);
+  clients.add(res);
+  const hb = setInterval(() => res.write(':hb\n\n'), 25000);
+  req.on('close', () => { clearInterval(hb); clients.delete(res); });
 });
 
 // Cần mã chỉnh sửa
@@ -109,6 +71,11 @@ app.post('/api/orbs', auth, (req, res) => {
     c: Number.isInteger(b.c) && b.c >= 0 && b.c <= 0xffffff ? b.c : 0xd62839,
     p
   };
+  if (typeof b.i === 'string' && /^data:image\/jpeg;base64,/.test(b.i) && b.i.length < 700000) {
+    fs.mkdirSync(IMG, { recursive: true });
+    fs.writeFileSync(path.join(IMG, orb.id + '.jpg'), Buffer.from(b.i.split(',')[1], 'base64'));
+    orb.h = 1;
+  }
   orbs.push(orb);
   persist();
   broadcast();
@@ -116,10 +83,26 @@ app.post('/api/orbs', auth, (req, res) => {
 });
 app.delete('/api/orbs/:id', auth, (req, res) => {
   orbs = orbs.filter(o => o.id !== req.params.id);
+  fs.rmSync(path.join(IMG, path.basename(req.params.id) + '.jpg'), { force: true });
   persist();
   broadcast();
   res.json(orbs);
 });
 
+// Nhạc nền do bạn chọn (tải lên từ chế độ chỉnh sửa)
+app.get('/api/music', (req, res) => {
+  if (!fs.existsSync(MUSIC)) return res.sendStatus(404);
+  let type = 'audio/mpeg';
+  try { type = fs.readFileSync(MUSIC + '.type', 'utf8'); } catch { /* mặc định */ }
+  res.set({ 'Content-Type': type, 'Cache-Control': 'no-cache' });
+  res.sendFile(MUSIC);
+});
+app.post('/api/music', auth, express.raw({ type: () => true, limit: '25mb' }), (req, res) => {
+  if (!Buffer.isBuffer(req.body) || !req.body.length) return res.status(400).json({ error: 'File rỗng' });
+  fs.writeFileSync(MUSIC, req.body);
+  fs.writeFileSync(MUSIC + '.type', req.get('content-type') || 'audio/mpeg');
+  res.json({ ok: true });
+});
+app.use('/img', express.static(IMG, { maxAge: '7d' }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.listen(PORT, '0.0.0.0', () => console.log('Chạy tại cổng ' + PORT));
