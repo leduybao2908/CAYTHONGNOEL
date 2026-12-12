@@ -92,7 +92,7 @@ const str = (v, max) => typeof v === 'string' ? v.trim().slice(0, max) : '';
 
 const app = express();
 app.set('trust proxy', 1);
-app.use(express.json({ limit: '900kb' }));
+app.use(express.json({ limit: '3mb' }));
 
 // Công khai: ai cũng xem được
 app.get('/api/orbs', (req, res) => res.json(orbs));
@@ -149,7 +149,7 @@ app.delete('/api/orbs/:id', auth, (req, res) => {
 const TYPES = ['text', 'long', 'radio', 'check', 'select', 'photo', 'title', 'image'];
 const imgOk = s => (typeof s === 'string' && /^[0-9a-f]{8}$/.test(s) ? s : '');
 function cleanFields(arr) {
-  if (!Array.isArray(arr) || !arr.length || arr.length > 40) return { error: 'Form cần từ 1 đến 40 mục' };
+  if (!Array.isArray(arr) || !arr.length || arr.length > 200) return { error: 'Form cần từ 1 đến 200 mục' };
   const out = [], roles = new Set(), ids = new Set();
   let photo = 0;
   for (const f of arr) {
@@ -160,7 +160,7 @@ function cleanFields(arr) {
     const o = fld(id, f.type, str(f.label, 200), { desc: str(f.desc, 300), required: f.required === true, img: imgOk(f.img), show: f.show === true });
     if (f.type !== 'image' && !o.label) return { error: 'Mỗi mục cần có tiêu đề hoặc câu hỏi' };
     if (['radio', 'check', 'select'].includes(o.type)) {
-      o.options = (Array.isArray(f.options) ? f.options : []).map(x => str(x, 100)).filter(Boolean).slice(0, 30);
+      o.options = (Array.isArray(f.options) ? f.options : []).map(x => str(x, 100)).filter(Boolean).slice(0, 100);
       if (!o.options.length) return { error: `Câu “${o.label}” cần ít nhất 1 lựa chọn` };
     }
     if (['text', 'long'].includes(o.type) && ['name', 'thanks', 'wish'].includes(f.role) && !roles.has(f.role)) { o.role = f.role; roles.add(f.role); }
