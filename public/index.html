@@ -32,6 +32,15 @@ ol.steps{list-style:none;counter-reset:s;padding:0;margin:8px 0}
 .it{border:2px dashed #8fb3c9;border-radius:12px;padding:10px;margin:10px 0;background:#ffffffaa;overflow:hidden}
 .it input,.it textarea{margin:0 0 6px}
 .th{width:70px;height:70px;object-fit:cover;border-radius:8px;float:right;margin:0 0 6px 8px}
+.wrap.wide{width:min(660px,100%)}
+.q{margin:14px 0}.ql{font-weight:600}.qd{font-size:13px;color:#6a7a8a;margin:2px 0 6px}
+.qh{font:600 26px "Dancing Script",cursive;color:#e5262b;margin:6px 0}
+.fim{display:block;max-width:100%;border-radius:10px;margin:6px 0}
+.hdr{display:block;width:100%;border-radius:12px;margin:6px 0 10px}
+.opt{display:flex;align-items:center;font-weight:400;margin:4px 0}.opt input{width:auto;margin:0 8px 0 0}
+select{width:100%;box-sizing:border-box;padding:9px;border:2px dashed #8fb3c9;border-radius:10px;font:inherit;background:#fff;color:#3a3a4a}
+.ex{list-style:none;padding:0;margin:6px 8px;font-size:14px;color:#4a5a7a;text-align:center}
+.ir{display:flex;align-items:center;gap:10px;margin:8px 0}.th2{width:70px;height:70px;object-fit:cover;border-radius:8px;margin:0}
 .chk{display:flex;align-items:center;gap:8px;font-weight:400}
 .chk input{width:auto;margin:0}
 button{font:inherit;cursor:pointer;border:0;border-radius:99px;padding:10px 16px;background:var(--red);color:#fff;font-weight:700}
@@ -67,7 +76,7 @@ input,textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:9px;borde
 <header><h1>🎄 Cây thông tri ân 🎄</h1><p id="hint">Đang tải...</p><span class="badge" id="badge" hidden>CHẾ ĐỘ CHỈNH SỬA</span></header>
 <div class="btns"><button class="g" id="mus">🔇</button><button class="g" id="help">❓</button></div>
 <div class="dock"><div class="adm" id="adm" hidden><button class="g" id="pend">🕒 Chờ duyệt (0)</button><button class="g" id="cfgb">✏️ Sửa form</button><button class="g" id="pick">🎵 Chọn nhạc</button><input type="file" id="mf" accept="audio/*" hidden><button class="g" id="bak">⬇ Sao lưu</button></div><button class="cta" id="wishb">🎁 Góp điều ước</button></div>
-<div class="ov" id="card"><div class="wrap"><div class="paper"><div class="fr"><i class="tape"></i><img class="pic" id="cimg" alt="" style="display:none"><svg class="pic" id="cdood" viewBox="0 0 400 300"><rect width="400" height="300" fill="#dff1ff"/><circle cx="320" cy="62" r="28" fill="#ff9d3b"/><path d="M320 16v-8M320 108v8M274 62h-8M366 62h8M287 29l-6-6M353 95l6 6M353 29l6-6M287 95l-6 6" stroke="#ff9d3b" stroke-width="4" stroke-linecap="round"/><g fill="#fff" stroke="#6bb6e8" stroke-width="3"><circle cx="80" cy="70" r="20"/><circle cx="106" cy="58" r="26"/><circle cx="136" cy="72" r="18"/></g><path d="M0 225Q100 150 200 215T400 195V300H0Z" fill="#7fcf8a"/><path d="M0 265Q120 210 240 255T400 245V300H0Z" fill="#4fae62"/><rect x="296" y="172" width="10" height="52" fill="#8b5a2b"/><circle cx="301" cy="160" r="34" fill="#3f9a52"/><g fill="#ffd23f"><circle cx="60" cy="268" r="6"/><circle cx="120" cy="280" r="6"/><circle cx="190" cy="270" r="6"/></g><g fill="#ff7b9c"><circle cx="90" cy="275" r="5"/><circle cx="160" cy="282" r="5"/></g></svg></div><p class="hand" id="ct"></p><p class="hand wish" id="cw"></p><div class="row"><button class="bt" id="del" hidden>Xóa</button><button class="bt p" id="cx">Đóng</button></div><svg class="strip" viewBox="0 0 400 90"><path d="M5 80L85 28L140 80M120 80L200 16L285 80M265 80L340 32L395 80" fill="#e3f6e6" stroke="#4fae62" stroke-width="3" stroke-linejoin="round"/><circle cx="355" cy="14" r="9" fill="#ffd23f"/><g stroke="#555" stroke-width="2" stroke-linecap="round"><circle cx="60" cy="56" r="7" fill="#ffe0bd"/><path d="M60 63v14M52 70l8 3 8-3M60 77l-5 10M60 77l5 10" fill="none"/><circle cx="165" cy="58" r="7" fill="#ffe0bd"/><path d="M165 65v13M157 72l8 3 8-3M165 78l-5 9M165 78l5 9" fill="none"/><circle cx="262" cy="56" r="7" fill="#ffe0bd"/><path d="M262 63v14M254 70l8 3 8-3M262 77l-5 10M262 77l5 10" fill="none"/></g><path d="M52 51q8-10 16 0M157 53q8-10 16 0M254 51q8-10 16 0" stroke="#e5262b" stroke-width="3" fill="none"/></svg></div></div></div>
+<div class="ov" id="card"><div class="wrap"><div class="paper"><div class="fr"><i class="tape"></i><img class="pic" id="cimg" alt="" style="display:none"><svg class="pic" id="cdood" viewBox="0 0 400 300"><rect width="400" height="300" fill="#dff1ff"/><circle cx="320" cy="62" r="28" fill="#ff9d3b"/><path d="M320 16v-8M320 108v8M274 62h-8M366 62h8M287 29l-6-6M353 95l6 6M353 29l6-6M287 95l-6 6" stroke="#ff9d3b" stroke-width="4" stroke-linecap="round"/><g fill="#fff" stroke="#6bb6e8" stroke-width="3"><circle cx="80" cy="70" r="20"/><circle cx="106" cy="58" r="26"/><circle cx="136" cy="72" r="18"/></g><path d="M0 225Q100 150 200 215T400 195V300H0Z" fill="#7fcf8a"/><path d="M0 265Q120 210 240 255T400 245V300H0Z" fill="#4fae62"/><rect x="296" y="172" width="10" height="52" fill="#8b5a2b"/><circle cx="301" cy="160" r="34" fill="#3f9a52"/><g fill="#ffd23f"><circle cx="60" cy="268" r="6"/><circle cx="120" cy="280" r="6"/><circle cx="190" cy="270" r="6"/></g><g fill="#ff7b9c"><circle cx="90" cy="275" r="5"/><circle cx="160" cy="282" r="5"/></g></svg></div><p class="hand" id="ct"></p><p class="hand wish" id="cw"></p><ul class="ex" id="cex"></ul><div class="row"><button class="bt" id="del" hidden>Xóa</button><button class="bt p" id="cx">Đóng</button></div><svg class="strip" viewBox="0 0 400 90"><path d="M5 80L85 28L140 80M120 80L200 16L285 80M265 80L340 32L395 80" fill="#e3f6e6" stroke="#4fae62" stroke-width="3" stroke-linejoin="round"/><circle cx="355" cy="14" r="9" fill="#ffd23f"/><g stroke="#555" stroke-width="2" stroke-linecap="round"><circle cx="60" cy="56" r="7" fill="#ffe0bd"/><path d="M60 63v14M52 70l8 3 8-3M60 77l-5 10M60 77l5 10" fill="none"/><circle cx="165" cy="58" r="7" fill="#ffe0bd"/><path d="M165 65v13M157 72l8 3 8-3M165 78l-5 9M165 78l5 9" fill="none"/><circle cx="262" cy="56" r="7" fill="#ffe0bd"/><path d="M262 63v14M254 70l8 3 8-3M262 77l-5 10M262 77l5 10" fill="none"/></g><path d="M52 51q8-10 16 0M157 53q8-10 16 0M254 51q8-10 16 0" stroke="#e5262b" stroke-width="3" fill="none"/></svg></div></div></div>
 <div class="ov" id="form"><div class="wrap"><div class="paper"><h2 class="ttl">Thêm quả cầu mới</h2>
 <label>Tên người quyên góp<input id="fn" maxlength="40" placeholder="VD: Nguyễn Văn An"></label>
 <label>Lời cảm ơn (để trống sẽ tự soạn)<textarea id="ft" rows="2" maxlength="200"></textarea></label>
@@ -75,14 +84,10 @@ input,textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:9px;borde
 <label>Ảnh (tùy chọn)<input type="file" id="fi" accept="image/*"></label>
 <div class="row"><button class="bt" id="fc">Hủy</button><button class="bt p" id="fs">Thêm vào cây</button></div></div></div></div>
 <div class="ov" id="guide"><div class="wrap"><div class="paper"><h2 class="ttl" id="gt"></h2><ol class="steps" id="gs"></ol><label class="chk"><input type="checkbox" id="goff"> Không hiện lại trên thiết bị này</label><div class="row"><button class="bt" id="gok">Xem cây thông</button><button class="bt p" id="gwish">🎁 Góp điều ước ngay</button></div><svg class="strip" viewBox="0 0 400 90"><path d="M5 80L85 28L140 80M120 80L200 16L285 80M265 80L340 32L395 80" fill="#e3f6e6" stroke="#4fae62" stroke-width="3" stroke-linejoin="round"/><circle cx="355" cy="14" r="9" fill="#ffd23f"/><g stroke="#555" stroke-width="2" stroke-linecap="round"><circle cx="60" cy="56" r="7" fill="#ffe0bd"/><path d="M60 63v14M52 70l8 3 8-3M60 77l-5 10M60 77l5 10" fill="none"/><circle cx="165" cy="58" r="7" fill="#ffe0bd"/><path d="M165 65v13M157 72l8 3 8-3M165 78l-5 9M165 78l5 9" fill="none"/><circle cx="262" cy="56" r="7" fill="#ffe0bd"/><path d="M262 63v14M254 70l8 3 8-3M262 77l-5 10M262 77l5 10" fill="none"/></g><path d="M52 51q8-10 16 0M157 53q8-10 16 0M254 51q8-10 16 0" stroke="#e5262b" stroke-width="3" fill="none"/></svg></div></div></div>
-<div class="ov" id="wform"><div class="wrap"><div class="paper"><h2 class="ttl" id="wtl"></h2><p class="hand wish" id="win"></p>
-<label><span id="wnl"></span><input id="wn" maxlength="40"></label>
-<label id="wtw"><span id="wtl2"></span><textarea id="wt" rows="2" maxlength="200"></textarea></label>
-<label id="www"><span id="wwl"></span> <button class="bt" id="wdice" style="padding:2px 10px">🎲 Đổi mẫu</button><textarea id="ww" rows="3" maxlength="240"></textarea></label>
-<label id="wiw"><span id="wil"></span><input type="file" id="wi" accept="image/*"></label>
+<div class="ov" id="wform"><div class="wrap"><div class="paper"><h2 class="ttl" id="wtl"></h2><img class="hdr" id="whd" alt="" style="display:none"><p class="hand wish" id="win"></p><div id="wb"></div>
 <div class="row"><button class="bt" data-x>Hủy</button><button class="bt p" id="wfs"></button></div></div></div></div>
 <div class="ov" id="pendm"><div class="wrap"><div class="paper"><h2 class="ttl">Điều ước chờ duyệt</h2><div id="pl"></div><div class="row"><button class="bt p" data-x>Đóng</button></div></div></div></div>
-<div class="ov" id="cfgm"><div class="wrap"><div class="paper"><h2 class="ttl">Sửa form góp điều ước</h2><div id="cfb"></div><div class="row"><button class="bt" data-x>Hủy</button><button class="bt p" id="cfgs">Lưu</button></div></div></div></div>
+<div class="ov" id="cfgm"><div class="wrap wide"><div class="paper"><h2 class="ttl">Thiết kế form góp điều ước</h2><div id="cfb"></div><div class="row"><button class="bt" data-x>Hủy</button><button class="bt p" id="cfgs">Lưu form</button></div></div></div></div>
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -174,9 +179,9 @@ if(EDIT){const h=cast(x,y,layers);if(h){const n=h.face.normal.clone().transformD
 const p=tree.worldToLocal(h.point.clone().add(n.multiplyScalar(.4)));pending=[+p.x.toFixed(2),+p.y.toFixed(2),+p.z.toFixed(2)];openForm()}}}
 function setThanks(el,txt,name){el.textContent='';const i=name?txt.indexOf(name):-1;if(i<0){el.textContent=txt;return}
 el.append(txt.slice(0,i));const s=document.createElement('span');s.className='red';s.textContent=name;el.append(s,txt.slice(i+name.length))}
-function shrink(file){return new Promise(ok=>{const im=new Image();im.onload=()=>{const k=document.createElement('canvas'),s=Math.min(1,720/Math.max(im.width,im.height));k.width=im.width*s;k.height=im.height*s;k.getContext('2d').drawImage(im,0,0,k.width,k.height);ok(k.toDataURL('image/jpeg',.8))};im.src=URL.createObjectURL(file)})}
+function shrink(file,mx){return new Promise(ok=>{const im=new Image();im.onload=()=>{const k=document.createElement('canvas'),s=Math.min(1,(mx||720)/Math.max(im.width,im.height));k.width=im.width*s;k.height=im.height*s;k.getContext('2d').drawImage(im,0,0,k.width,k.height);ok(k.toDataURL('image/jpeg',.8))};im.src=URL.createObjectURL(file)})}
 function openCard(id,x,y){const d=DATA.find(o=>o.id===id);if(!d)return;curId=id;
-setThanks($('ct'),d.t||fill(THX[0],d.n),d.n);$('cw').textContent='“'+(d.w||fill(WISH[0],d.n))+'”';
+setThanks($('ct'),d.t||fill(THX[0],d.n),d.n);$('cw').textContent='“'+(d.w||fill(WISH[0],d.n))+'”';const ex=$('cex');ex.textContent='';(d.x||[]).forEach(e=>{const li=document.createElement('li');li.textContent=e.l+': '+e.v;ex.append(li)});
 const im=$('cimg');im.style.display=d.h?'block':'none';$('cdood').style.display=d.h?'none':'block';if(d.h)im.src='/img/'+d.id+'.jpg';
 $('del').hidden=!EDIT;$('card').classList.add('show');chime();burst(x,y)}
 $('cx').onclick=()=>$('card').classList.remove('show');
@@ -209,17 +214,37 @@ $('gt').textContent=CFG.guideTitle;const ol=$('gs');ol.textContent='';CFG.guide.
 $('gok').onclick=()=>{try{if($('goff').checked)localStorage.setItem('guideOff','1')}catch(e){}$('guide').classList.remove('show');startMusic()};
 $('gwish').onclick=()=>{$('gok').onclick();openWish()};
 $('help').onclick=e=>{e.stopPropagation();showGuide(true)};
-function wWish(){$('ww').value=fill(pick(WISH),$('wn').value.trim())}
-$('wdice').onclick=wWish;
-function openWish(){if(!CFG){toast('Chưa tải được form, vui lòng thử lại');return}const c=CFG;
-$('wtl').textContent='🎁 '+c.title;$('win').textContent=c.intro;$('wnl').textContent=c.nameLabel;$('wtl2').textContent=c.thanksLabel;$('wwl').textContent=c.wishLabel;$('wil').textContent=c.photoLabel;$('wfs').textContent=c.submit;
-$('wtw').hidden=!c.thanksOn;$('www').hidden=!c.wishOn;$('wiw').hidden=!c.photoOn;
-$('wn').value='';$('wt').value='';$('wi').value='';$('wt').placeholder=fill(THX[0],'');wWish();$('wform').classList.add('show')}
+function h(t,a,...c){const e=document.createElement(t);if(a)Object.assign(e,a);e.append(...c);return e}
+function fimg(id){return h('img',{className:'fim',src:'/fimg/'+id+'.jpg',alt:''})}
+let FV={};
+function renderForm(){const c=CFG,b=$('wb');b.textContent='';FV={};
+$('wtl').textContent='🎁 '+c.title;$('win').textContent=c.intro;$('wfs').textContent=c.submit;
+const hd=$('whd');hd.style.display=c.headerImg?'block':'none';if(c.headerImg)hd.src='/fimg/'+c.headerImg+'.jpg';
+c.fields.forEach(f=>{const w=h('div',{className:'q'});
+if(f.type==='title')w.append(h('h3',{className:'qh',textContent:f.label}));
+else if(f.label){const l=h('div',{className:'ql',textContent:f.label});if(f.required)l.append(h('span',{className:'red',textContent:' *'}));w.append(l)}
+if(f.desc)w.append(h('p',{className:'qd',textContent:f.desc}));
+if(f.img)w.append(fimg(f.img));
+if(f.type==='text'||f.type==='long'){const e=h(f.type==='long'?'textarea':'input',{maxLength:f.type==='long'?600:f.role==='name'?40:200});if(f.type==='long')e.rows=3;
+if(f.role==='thanks')e.placeholder=fill(THX[0],'');
+if(f.role==='wish'){e.value=fill(pick(WISH),'');const d=h('button',{className:'bt',type:'button',textContent:'🎲 Đổi mẫu'});d.style.padding='2px 10px';
+d.onclick=()=>{const nf=c.fields.find(x=>x.role==='name');e.value=fill(pick(WISH),nf&&FV[nf.id]?FV[nf.id].get():'')};w.append(d)}
+w.append(e);FV[f.id]={get:()=>e.value.trim()}}
+else if(f.type==='radio'||f.type==='check'){const ty=f.type==='radio'?'radio':'checkbox';
+f.options.forEach(o=>w.append(h('label',{className:'opt'},h('input',{type:ty,name:'r_'+f.id,value:o}),o)));
+FV[f.id]={get:()=>{const k=[...w.querySelectorAll('input:checked')].map(x=>x.value);return f.type==='radio'?(k[0]||''):k}}}
+else if(f.type==='select'){const e=h('select',{});e.append(h('option',{value:'',textContent:'— Chọn —'}),...f.options.map(o=>h('option',{value:o,textContent:o})));w.append(e);FV[f.id]={get:()=>e.value}}
+else if(f.type==='photo'){const e=h('input',{type:'file',accept:'image/*'});w.append(e);FV[f.id]={get:()=>e.files[0]||null}}
+b.append(w)})}
+function openWish(){if(!CFG){toast('Chưa tải được form, vui lòng thử lại');return}renderForm();$('wform').classList.add('show');$('wform').querySelector('.paper').scrollTop=0}
 $('wishb').onclick=()=>{startMusic();openWish()};
-$('wfs').onclick=async()=>{const n=$('wn').value.trim();if(!n){toast('Vui lòng nhập tên');return}
-const f=CFG.photoOn&&$('wi').files[0];$('wfs').disabled=true;
-try{const i=f?await shrink(f):undefined;
-const r=await fetch('/api/wishes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n,t:CFG.thanksOn?$('wt').value.trim():'',w:CFG.wishOn?$('ww').value.trim():'',i})});
+$('wfs').onclick=async()=>{const a={};let file=null;
+for(const f of CFG.fields){const g=FV[f.id];if(!g)continue;const v=g.get();
+if(f.type==='photo'){file=v;if(f.required&&!v){toast('Vui lòng chọn ảnh: '+f.label);return}continue}
+if(f.required&&(Array.isArray(v)?!v.length:!v)){toast('Vui lòng điền: '+f.label);return}a[f.id]=v}
+$('wfs').disabled=true;
+try{const i=file?await shrink(file):undefined;
+const r=await fetch('/api/wishes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,i})});
 if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'Gửi thất bại, vui lòng thử lại');
 $('wform').classList.remove('show');chime();burst(innerWidth/2,innerHeight/2);toast(CFG.success,6000)}
 catch(e){toast(e.message)}finally{$('wfs').disabled=false}};
@@ -232,17 +257,45 @@ l.forEach(w=>{const d=document.createElement('div');d.className='it';
 if(w.i){const im=document.createElement('img');im.src=w.i;im.className='th';d.append(im)}
 const mk=(ph,v,tag)=>{const e=document.createElement(tag);e.value=v;e.placeholder=ph;e.maxLength=tag==='input'?40:240;if(tag!=='input')e.rows=2;d.append(e);return e};
 const n=mk('Tên',w.n,'input'),t=mk('Lời cảm ơn (để trống = tự soạn)',w.t,'textarea'),m=mk('Lời chúc',w.w,'textarea');
-const r=document.createElement('div');r.className='row';const no=document.createElement('button'),ok=document.createElement('button');
+(w.x||[]).forEach(e=>d.append(h('div',{className:'qd',textContent:e.l+': '+e.v+(e.s?' (hiện trên quả cầu)':'')})));const r=document.createElement('div');r.className='row';const no=document.createElement('button'),ok=document.createElement('button');
 no.className='bt';ok.className='bt p';no.textContent='✖ Từ chối';ok.textContent='✔ Duyệt lên cây';
 no.onclick=async()=>{if(!confirm('Từ chối điều ước này?'))return;try{renderPend(await(await api('DELETE','/api/wishes/'+w.id)).json())}catch(e){toast(e.message)}};
 ok.onclick=async()=>{try{const j=await(await api('POST','/api/wishes/'+w.id+'/approve',{n:n.value,t:t.value,w:m.value})).json();sync(j.orbs);renderPend(j.pending);chime();toast('Đã duyệt: quả cầu đã lên cây 🎄')}catch(e){toast(e.message)}};
 r.append(no,ok);d.append(r);box.append(d)})}
-/* admin: chỉnh form */
-const CFS=[['title','Tiêu đề form'],['intro','Lời giới thiệu','t'],['nameLabel','Nhãn ô tên'],['thanksLabel','Nhãn ô lời cảm ơn'],['wishLabel','Nhãn ô lời chúc'],['photoLabel','Nhãn ô ảnh'],['submit','Chữ trên nút gửi'],['success','Thông báo sau khi gửi','t'],['guideTitle','Tiêu đề cửa sổ hướng dẫn']],CB=[['thanksOn','Hiện ô lời cảm ơn'],['wishOn','Hiện ô lời chúc'],['photoOn','Cho phép gửi ảnh']];
-$('cfb').innerHTML=CFS.map(([k,l,t])=>`<label>${l}${t?`<textarea id="c_${k}" rows="2" maxlength="300"></textarea>`:`<input id="c_${k}" maxlength="120">`}</label>`).join('')+CB.map(([k,l])=>`<label class="chk"><input type="checkbox" id="c_${k}"> ${l}</label>`).join('')+`<label>Các bước hướng dẫn (mỗi dòng một bước)<textarea id="c_guide" rows="5"></textarea></label>`;
-$('cfgb').onclick=()=>{if(!CFG)return;CFS.forEach(([k])=>$('c_'+k).value=CFG[k]);CB.forEach(([k])=>$('c_'+k).checked=CFG[k]);$('c_guide').value=CFG.guide.join('\n');$('cfgm').classList.add('show')};
-$('cfgs').onclick=async()=>{const b={};CFS.forEach(([k])=>b[k]=$('c_'+k).value);CB.forEach(([k])=>b[k]=$('c_'+k).checked);b.guide=$('c_guide').value.split('\n').map(x=>x.trim()).filter(Boolean);
-try{CFG=await(await api('PUT','/api/config',b)).json();$('cfgm').classList.remove('show');toast('Đã lưu form ✔')}catch(e){toast(e.message)}};
+/* admin: thiết kế form kiểu Google Form */
+let DR=null;
+const TY=[['text','Trả lời ngắn'],['long','Đoạn văn'],['radio','Trắc nghiệm'],['check','Hộp kiểm'],['select','Danh sách thả xuống'],['photo','Tải ảnh lên'],['title','Tiêu đề / mô tả'],['image','Hình ảnh']],RL=[['','Không gắn'],['name','Tên người quyên góp (bắt buộc có 1)'],['thanks','Lời cảm ơn'],['wish','Lời chúc']],OPT=['radio','check','select'];
+async function upImg(file){const d=await shrink(file,1000),b=await(await fetch(d)).blob(),r=await fetch('/api/formimg',{method:'POST',headers:{'x-edit-token':TOKEN,'Content-Type':'image/jpeg'},body:b});if(!r.ok)throw new Error('Tải ảnh thất bại');return(await r.json()).id}
+function pickImg(cb){const i=h('input',{type:'file',accept:'image/*'});i.onchange=async()=>{if(!i.files[0])return;try{toast('Đang tải ảnh...');cb(await upImg(i.files[0]));toast('Đã thêm ảnh ✔')}catch(e){toast(e.message)}};i.click()}
+function newField(t){return{id:'f'+Math.random().toString(36).slice(2,9),type:t,label:'',desc:'',required:false,options:OPT.includes(t)?['Lựa chọn 1']:[],img:'',role:'',show:false}}
+function mv(i,d){const j=i+d,a=DR.fields;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];renderB()}
+function imgRow(get,set){const r=h('div',{className:'ir'});
+if(get()){const i=fimg(get());i.className='th2';r.append(i,h('button',{className:'bt',type:'button',textContent:'Xóa ảnh',onclick:()=>{set('');renderB()}}))}
+else r.append(h('button',{className:'bt',type:'button',textContent:'🖼 Thêm ảnh',onclick:()=>pickImg(id=>{set(id);renderB()})}));return r}
+function fld(l,v,fn,tag){const e=h(tag||'input',{value:v||'',maxLength:300});e.oninput=()=>fn(e.value);if(tag==='textarea')e.rows=2;return h('label',{},l,e)}
+function ck(l,get,set){const i=h('input',{type:'checkbox',checked:get()});i.onchange=()=>set(i.checked);return h('label',{className:'chk'},i,' '+l)}
+const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
+function renderB(){const box=$('cfb');box.textContent='';
+box.append(fld('Tiêu đề form',DR.title,v=>DR.title=v),fld('Lời giới thiệu',DR.intro,v=>DR.intro=v,'textarea'),h('div',{className:'ql',textContent:'Ảnh đầu form'}),imgRow(()=>DR.headerImg,v=>DR.headerImg=v));
+DR.fields.forEach((f,i)=>{const c=h('div',{className:'it'}),sel=h('select',{});
+TY.forEach(([k,l])=>sel.append(h('option',{value:k,textContent:l,selected:k===f.type})));
+sel.onchange=()=>{f.type=sel.value;if(OPT.includes(f.type)&&!f.options.length)f.options=['Lựa chọn 1'];if(!['text','long'].includes(f.type))f.role='';renderB()};
+c.append(sel,fld(f.type==='image'?'Chú thích (tùy chọn)':f.type==='title'?'Tiêu đề':'Câu hỏi',f.label,v=>f.label=v));
+if(f.type!=='image')c.append(fld('Mô tả (tùy chọn)',f.desc,v=>f.desc=v));
+if(OPT.includes(f.type))c.append(fld('Các lựa chọn (mỗi dòng một lựa chọn)',f.options.join('\n'),v=>f.options=lines(v),'textarea'));
+if(f.type==='text'||f.type==='long'){const r=h('select',{});RL.forEach(([k,l])=>r.append(h('option',{value:k,textContent:l,selected:k===f.role})));
+r.onchange=()=>{f.role=r.value;if(f.role){DR.fields.forEach(o=>{if(o!==f&&o.role===f.role)o.role=''});if(f.role==='name')f.required=true;f.show=false}renderB()};c.append(h('label',{},'Dùng làm',r))}
+const q=[...OPT,'text','long','photo'].includes(f.type);
+if(q)c.append(ck('Bắt buộc',()=>f.required||f.role==='name',v=>f.required=v));
+if(q&&f.type!=='photo'&&!f.role)c.append(ck('Hiện câu trả lời này trên quả cầu',()=>f.show,v=>f.show=v));
+if(f.type!=='photo')c.append(imgRow(()=>f.img,v=>f.img=v));
+const act=h('div',{className:'row'});
+[['⬆',()=>mv(i,-1)],['⬇',()=>mv(i,1)],['⧉',()=>{const d=JSON.parse(JSON.stringify(f));d.id=newField('text').id;d.role='';DR.fields.splice(i+1,0,d);renderB()}],['🗑',()=>{DR.fields.splice(i,1);renderB()}]].forEach(([t,fn])=>act.append(h('button',{className:'bt',type:'button',textContent:t,onclick:fn})));
+c.append(act);box.append(c)});
+const add=h('div',{className:'row'});[['＋ Câu hỏi','text'],['＋ Tiêu đề','title'],['＋ Ảnh','image']].forEach(([l,t])=>add.append(h('button',{className:'bt p',type:'button',textContent:l,onclick:()=>{DR.fields.push(newField(t));renderB();const p=$('cfgm').querySelector('.paper');p.scrollTop=p.scrollHeight}})));
+box.append(add,fld('Chữ trên nút gửi',DR.submit,v=>DR.submit=v),fld('Thông báo sau khi gửi',DR.success,v=>DR.success=v,'textarea'),fld('Tiêu đề cửa sổ hướng dẫn',DR.guideTitle,v=>DR.guideTitle=v),fld('Các bước hướng dẫn (mỗi dòng một bước)',DR.guide.join('\n'),v=>DR.guide=lines(v),'textarea'))}
+$('cfgb').onclick=()=>{if(!CFG)return;DR=JSON.parse(JSON.stringify(CFG));renderB();$('cfgm').classList.add('show')};
+$('cfgs').onclick=async()=>{try{CFG=await(await api('PUT','/api/config',DR)).json();$('cfgm').classList.remove('show');toast('Đã lưu form ✔')}catch(e){toast(e.message)}};
 /* ---------- Hiệu ứng ---------- */
 function burst(x,y){const E=['🎁','⭐','🎅','🧒','👧','👦','🎄','✨','🔔','🎉'];
 for(let i=0;i<16;i++){const s=document.createElement('span');s.className='emo';s.textContent=pick(E);s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);
