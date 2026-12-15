@@ -36,25 +36,24 @@ const DEFAULT_CFG = {
   giftMin: 29000,
   showAmount: false,
   title: 'Góp điều ước',
-  intro: 'Cảm ơn tấm lòng của bạn! Vui lòng chuyển khoản, rồi điền thông tin và đính kèm ảnh chuyển khoản bên dưới để ban tổ chức ghi nhận.',
+  intro: 'Điền thông tin, quét mã QR để chuyển khoản rồi gửi ảnh chuyển khoản để ban tổ chức ghi nhận điều ước của bạn.',
   headerImg: '',
   submit: 'Gửi điều ước',
   success: 'Cảm ơn bạn! Điều ước đã được gửi và đang chờ duyệt 🎄',
   fields: [
-    fld('f_bank', 'title', 'Bước 1: Chuyển khoản', { desc: 'Ngân hàng: ……   Số tài khoản: ……   Chủ tài khoản: ……\nNội dung: Họ tên + Số điện thoại' }),
     fld('f_name', 'text', 'Tên của bạn', { required: true, role: 'name' }),
-    fld('f_amt', 'number', 'Số tiền đã chuyển (VNĐ)', { desc: 'VD: 50000', required: true, role: 'amount' }),
-    fld('f_proof', 'photo', 'Ảnh chụp màn hình chuyển khoản', { desc: 'Chỉ ban tổ chức xem để đối chiếu, không hiển thị công khai', required: true, role: 'proof' }),
-    fld('f_thx', 'long', 'Lời cảm ơn', { desc: 'Để trống nếu muốn hệ thống tự soạn', role: 'thanks' }),
-    fld('f_wish', 'long', 'Lời chúc yêu thương', { role: 'wish' }),
-    fld('f_photo', 'photo', 'Ảnh của bạn (tùy chọn)', { desc: 'Ảnh này sẽ hiện trên thẻ của bạn khi được duyệt' })
+    fld('f_phone', 'text', 'Số điện thoại', { required: true }),
+    fld('f_qr', 'image', 'Mã QR chuyển khoản'),
+    fld('f_proof', 'photo', 'Gửi ảnh chuyển khoản', { desc: 'Chụp màn hình giao dịch và gửi tại đây. Chỉ ban tổ chức xem, không hiển thị công khai.', required: true, role: 'proof' }),
+    fld('f_wish', 'long', 'Điều ước của bạn', { required: true, role: 'wish' }),
+    fld('f_end', 'title', 'Cảm ơn bạn đã góp điều ước 💝')
   ],
   guideTitle: 'Cách góp điều ước',
   guide: [
-    'Chuyển khoản theo thông tin ở đầu form và chụp lại màn hình giao dịch.',
-    'Bấm “Góp điều ước”, điền tên, số tiền và đính kèm ảnh chuyển khoản.',
-    'Viết lời cảm ơn và lời chúc yêu thương của bạn rồi bấm “Gửi điều ước”.',
-    'Ban tổ chức đối chiếu và duyệt. Dưới 29.000đ bạn có một quả châu trên cây, từ 29.000đ trở lên bạn có một hộp quà dưới gốc cây. Lời chúc của bạn sẽ chạy bên cạnh cây thông!'
+    'Bấm “Góp điều ước” rồi điền tên và số điện thoại của bạn.',
+    'Quét mã QR để chuyển khoản, sau đó chụp màn hình giao dịch và gửi ảnh đó trong form.',
+    'Viết điều ước của bạn rồi bấm “Gửi điều ước”.',
+    'Ban tổ chức đối chiếu và duyệt. Dưới 29.000đ bạn có một quả châu trên cây, từ 29.000đ trở lên bạn có một hộp quà dưới gốc cây. Điều ước của bạn sẽ chạy bên cạnh cây thông!'
   ]
 };
 let pending = [];
@@ -64,7 +63,7 @@ try { records = JSON.parse(fs.readFileSync(RECORDS, 'utf8')); } catch { /* chưa
 let cfg = { ...DEFAULT_CFG };
 try { cfg = { ...DEFAULT_CFG, ...JSON.parse(fs.readFileSync(CFGF, 'utf8')) }; } catch { /* mặc định */ }
 // Nâng cấp form mặc định cũ (chưa chỉnh sửa) lên form có số tiền + ảnh chuyển khoản
-if (cfg.fields.map(f => f.id).join(',') === 'f_name,f_thx,f_wish,f_photo') {
+if (['f_name,f_thx,f_wish,f_photo', 'f_bank,f_name,f_amt,f_proof,f_thx,f_wish,f_photo'].includes(cfg.fields.map(f => f.id).join(','))) {
   cfg.fields = DEFAULT_CFG.fields; cfg.intro = DEFAULT_CFG.intro; cfg.guide = DEFAULT_CFG.guide;
 }
 if (!Array.isArray(cfg.logos) || cfg.logos.length !== 3) cfg.logos = ['', '', ''];
@@ -307,7 +306,7 @@ app.post('/api/wishes/:id/approve', auth, (req, res) => {
     orb.h = 1;
   }
   orbs.push(orb); persist();
-  records.push({ id: w.id, n: orb.n, a: amt, k: gift ? 'g' : 'o', at: Date.now(), pf: w.pfh ? 1 : 0 });
+  records.push({ id: w.id, n: orb.n, a: amt, k: gift ? 'g' : 'o', at: Date.now(), pf: w.pfh ? 1 : 0, x: (w.x || []).map(e => ({ l: str(e.l, 100), v: str(e.v, 200) })) });
   saveJson(RECORDS, records);
   pending = pending.filter(x => x !== w); saveJson(WISHES, pending);
   broadcast(); broadcastPending();
