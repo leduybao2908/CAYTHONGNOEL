@@ -12,6 +12,8 @@ fs.mkdirSync(DIR, { recursive: true });
 const FILE = path.join(DIR, 'orbs.json');
 const IMG = path.join(DIR, 'img');
 const FIMG = path.join(DIR, 'fimg');
+const PROOF = path.join(DIR, 'proof'); // ảnh chuyển khoản: riêng tư, chỉ admin xem
+const RECORDS = path.join(DIR, 'records.json');
 const MUSIC = path.join(DIR, 'music.bin');
 let orbs = [];
 try { orbs = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch { /* lần chạy đầu tiên */ }
@@ -26,29 +28,46 @@ const WISHES = path.join(DIR, 'pending.json');
 const CFGF = path.join(DIR, 'config.json');
 const fld = (id, type, label, extra = {}) => ({ id, type, label, desc: '', required: false, options: [], img: '', role: '', show: false, ...extra });
 const DEFAULT_CFG = {
+  siteTitle: 'Cây thông tri ân',
+  siteSub: 'Mỗi tấm lòng là một món quà trên cây thông Giáng Sinh',
+  logos: ['', '', ''],
+  aboutTitle: 'Giới thiệu chương trình',
+  about: 'Cây thông tri ân là nơi lưu giữ những tấm lòng sẻ chia trong mùa Giáng Sinh này.\nMỗi người góp sức sẽ có một món quà riêng trên cây, kèm lời chúc yêu thương được gửi đến mọi người.',
+  giftMin: 29000,
+  showAmount: false,
   title: 'Góp điều ước',
-  intro: 'Điền thông tin của bạn. Điều ước sẽ được gửi đến ban tổ chức và treo lên cây thông sau khi được duyệt.',
+  intro: 'Cảm ơn tấm lòng của bạn! Vui lòng chuyển khoản, rồi điền thông tin và đính kèm ảnh chuyển khoản bên dưới để ban tổ chức ghi nhận.',
   headerImg: '',
   submit: 'Gửi điều ước',
   success: 'Cảm ơn bạn! Điều ước đã được gửi và đang chờ duyệt 🎄',
   fields: [
+    fld('f_bank', 'title', 'Bước 1: Chuyển khoản', { desc: 'Ngân hàng: ……   Số tài khoản: ……   Chủ tài khoản: ……\nNội dung: Họ tên + Số điện thoại' }),
     fld('f_name', 'text', 'Tên của bạn', { required: true, role: 'name' }),
+    fld('f_amt', 'number', 'Số tiền đã chuyển (VNĐ)', { desc: 'VD: 50000', required: true, role: 'amount' }),
+    fld('f_proof', 'photo', 'Ảnh chụp màn hình chuyển khoản', { desc: 'Chỉ ban tổ chức xem để đối chiếu, không hiển thị công khai', required: true, role: 'proof' }),
     fld('f_thx', 'long', 'Lời cảm ơn', { desc: 'Để trống nếu muốn hệ thống tự soạn', role: 'thanks' }),
-    fld('f_wish', 'long', 'Lời chúc / điều ước', { role: 'wish' }),
-    fld('f_photo', 'photo', 'Ảnh (tùy chọn)')
+    fld('f_wish', 'long', 'Lời chúc yêu thương', { role: 'wish' }),
+    fld('f_photo', 'photo', 'Ảnh của bạn (tùy chọn)', { desc: 'Ảnh này sẽ hiện trên thẻ của bạn khi được duyệt' })
   ],
   guideTitle: 'Cách góp điều ước',
   guide: [
-    'Bấm nút “Góp điều ước” ở cuối màn hình.',
-    'Điền tên, lời cảm ơn và lời chúc của bạn (có thể kèm ảnh).',
-    'Bấm “Gửi điều ước”. Ban tổ chức sẽ xem và duyệt.',
-    'Sau khi được duyệt, quả cầu của bạn sẽ xuất hiện trên cây thông. Chạm vào để xem!'
+    'Chuyển khoản theo thông tin ở đầu form và chụp lại màn hình giao dịch.',
+    'Bấm “Góp điều ước”, điền tên, số tiền và đính kèm ảnh chuyển khoản.',
+    'Viết lời cảm ơn và lời chúc yêu thương của bạn rồi bấm “Gửi điều ước”.',
+    'Ban tổ chức đối chiếu và duyệt. Dưới 29.000đ bạn có một quả châu trên cây, từ 29.000đ trở lên bạn có một hộp quà dưới gốc cây. Lời chúc của bạn sẽ chạy bên cạnh cây thông!'
   ]
 };
 let pending = [];
 try { pending = JSON.parse(fs.readFileSync(WISHES, 'utf8')); } catch { /* chưa có */ }
+let records = [];
+try { records = JSON.parse(fs.readFileSync(RECORDS, 'utf8')); } catch { /* chưa có */ }
 let cfg = { ...DEFAULT_CFG };
 try { cfg = { ...DEFAULT_CFG, ...JSON.parse(fs.readFileSync(CFGF, 'utf8')) }; } catch { /* mặc định */ }
+// Nâng cấp form mặc định cũ (chưa chỉnh sửa) lên form có số tiền + ảnh chuyển khoản
+if (cfg.fields.map(f => f.id).join(',') === 'f_name,f_thx,f_wish,f_photo') {
+  cfg.fields = DEFAULT_CFG.fields; cfg.intro = DEFAULT_CFG.intro; cfg.guide = DEFAULT_CFG.guide;
+}
+if (!Array.isArray(cfg.logos) || cfg.logos.length !== 3) cfg.logos = ['', '', ''];
 function saveJson(file, data) {
   const tmp = file + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify(data));
@@ -64,17 +83,27 @@ function autoPos() { // chọn vị trí trên cây cách xa các quả cầu hi
   for (let k = 0; k < 40; k++) {
     const y = 1.5 + Math.random() * 4.3, a = Math.random() * Math.PI * 2, r = 2.5 * (1 - (y - 1) / 5.8) + 0.4;
     const p = [+(r * Math.cos(a)).toFixed(2), +y.toFixed(2), +(r * Math.sin(a)).toFixed(2)];
-    const d = orbs.reduce((m, o) => Math.min(m, Math.hypot(o.p[0] - p[0], o.p[1] - p[1], o.p[2] - p[2])), 9);
+    const d = orbs.filter(o => o.k !== 'g').reduce((m, o) => Math.min(m, Math.hypot(o.p[0] - p[0], o.p[1] - p[1], o.p[2] - p[2])), 9);
     if (d > bd) { bd = d; best = p; }
   }
   return best;
 }
-const hits = new Map();
-function limited(ip) { // tối đa 5 điều ước / 10 phút / người
-  const now = Date.now(), a = (hits.get(ip) || []).filter(t => now - t < 600000);
-  a.push(now); hits.set(ip, a);
-  return a.length > 5;
+function autoGiftPos() { // hộp quà đặt dưới gốc cây, cách xa các hộp khác
+  const gs = orbs.filter(o => o.k === 'g');
+  let best = null, bd = -1;
+  for (let k = 0; k < 80; k++) {
+    const a = Math.random() * Math.PI * 2, r = 2.4 + Math.random() * 3.0;
+    const p = [+(r * Math.cos(a)).toFixed(2), 0, +(r * Math.sin(a)).toFixed(2)];
+    const d = gs.reduce((m, o) => Math.min(m, Math.hypot(o.p[0] - p[0], o.p[2] - p[2])), 9);
+    if (d > bd) { bd = d; best = p; }
+  }
+  return best;
 }
+const money = v => { const d = String(v == null ? '' : v).replace(/\D/g, ''); return d ? Math.min(parseInt(d, 10), 1e10) : null; };
+const hits = new Map();
+const recent = ip => (hits.get(ip) || []).filter(t => Date.now() - t < 600000);
+const limited = ip => recent(ip).length >= 5;           // kiểm tra trước khi nhận
+const noteHit = ip => hits.set(ip, [...recent(ip), Date.now()]); // chỉ tính khi gửi thành công
 const clients = new Set();
 function broadcast() {
   const msg = `data: ${JSON.stringify(orbs)}\n\n`;
@@ -146,12 +175,13 @@ app.delete('/api/orbs/:id', auth, (req, res) => {
 });
 
 // Form góp điều ước (kiểu Google Form)
-const TYPES = ['text', 'long', 'radio', 'check', 'select', 'photo', 'title', 'image'];
+const TYPES = ['text', 'long', 'number', 'radio', 'check', 'select', 'photo', 'title', 'image'];
 const imgOk = s => (typeof s === 'string' && /^[0-9a-f]{8}$/.test(s) ? s : '');
+const logoOk = s => (typeof s === 'string' && /^[0-9a-f]{8}\.png$/.test(s) ? s : '');
 function cleanFields(arr) {
   if (!Array.isArray(arr) || !arr.length || arr.length > 200) return { error: 'Form cần từ 1 đến 200 mục' };
   const out = [], roles = new Set(), ids = new Set();
-  let photo = 0;
+  let photo = 0, proofCount = 0;
   for (const f of arr) {
     if (!f || !TYPES.includes(f.type)) continue;
     let id = typeof f.id === 'string' && /^[a-z0-9_]{1,16}$/i.test(f.id) ? f.id : '';
@@ -164,7 +194,12 @@ function cleanFields(arr) {
       if (!o.options.length) return { error: `Câu “${o.label}” cần ít nhất 1 lựa chọn` };
     }
     if (['text', 'long'].includes(o.type) && ['name', 'thanks', 'wish'].includes(f.role) && !roles.has(f.role)) { o.role = f.role; roles.add(f.role); }
-    if (o.type === 'photo') { if (++photo > 1) return { error: 'Chỉ được có một mục “Tải ảnh lên”' }; o.show = false; }
+    if (o.type === 'number' && f.role === 'amount' && !roles.has('amount')) { o.role = 'amount'; roles.add('amount'); }
+    if (o.type === 'photo') {
+      if (f.role === 'proof') { if (++proofCount > 1) return { error: 'Chỉ được có một mục “Ảnh chuyển khoản”' }; o.role = 'proof'; }
+      else if (++photo > 1) return { error: 'Chỉ được có một ảnh hiển thị công khai (ảnh còn lại hãy đặt là “Ảnh chuyển khoản” hoặc xóa)' };
+      o.show = false;
+    }
     if (o.type === 'title' || o.type === 'image') { o.required = false; o.show = false; }
     if (o.role) o.show = false;
     if (o.role === 'name') o.required = true;
@@ -175,16 +210,20 @@ function cleanFields(arr) {
 }
 function cleanImgs() { // xóa ảnh form không còn dùng
   try {
-    const used = new Set([cfg.headerImg, ...cfg.fields.map(f => f.img)]);
-    for (const f of fs.readdirSync(FIMG)) if (!used.has(f.replace('.jpg', ''))) fs.rmSync(path.join(FIMG, f), { force: true });
+    const used = new Set([...(cfg.headerImg ? [cfg.headerImg + '.jpg'] : []), ...cfg.logos.filter(Boolean), ...cfg.fields.filter(f => f.img).map(f => f.img + '.jpg')]);
+    for (const f of fs.readdirSync(FIMG)) if (!used.has(f)) fs.rmSync(path.join(FIMG, f), { force: true });
   } catch { /* chưa có thư mục */ }
 }
 app.get('/api/config', (req, res) => res.json(cfg));
 app.put('/api/config', auth, (req, res) => {
   const b = req.body || {}, c = { ...cfg };
-  for (const k of ['title', 'intro', 'submit', 'success', 'guideTitle'])
+  for (const k of ['title', 'intro', 'submit', 'success', 'guideTitle', 'siteTitle', 'aboutTitle'])
     if (typeof b[k] === 'string' && b[k].trim()) c[k] = b[k].trim().slice(0, 300);
   if (b.headerImg !== undefined) c.headerImg = imgOk(b.headerImg);
+  for (const k of ['siteSub', 'about']) if (typeof b[k] === 'string') c[k] = b[k].trim().slice(0, k === 'about' ? 2000 : 300);
+  if (Array.isArray(b.logos)) c.logos = [0, 1, 2].map(i => logoOk(b.logos[i]));
+  if (b.giftMin !== undefined && b.giftMin !== '' && Number.isFinite(+b.giftMin) && +b.giftMin >= 0) c.giftMin = Math.floor(Math.min(+b.giftMin, 1e9));
+  if (typeof b.showAmount === 'boolean') c.showAmount = b.showAmount;
   if (Array.isArray(b.guide)) {
     const g = b.guide.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim().slice(0, 200)).slice(0, 8);
     if (g.length) c.guide = g;
@@ -199,42 +238,55 @@ app.put('/api/config', auth, (req, res) => {
 });
 app.post('/api/formimg', auth, express.raw({ type: () => true, limit: '3mb' }), (req, res) => {
   const b = req.body;
-  if (!Buffer.isBuffer(b) || b.length < 4 || b[0] !== 0xff || b[1] !== 0xd8) return res.status(400).json({ error: 'Chỉ nhận ảnh JPEG' });
-  const id = crypto.randomUUID().slice(0, 8);
+  const jpg = Buffer.isBuffer(b) && b.length > 4 && b[0] === 0xff && b[1] === 0xd8;
+  const png = Buffer.isBuffer(b) && b.length > 4 && b[0] === 0x89 && b[1] === 0x50;
+  if (!jpg && !png) return res.status(400).json({ error: 'Chỉ nhận ảnh JPEG hoặc PNG' });
+  const id = crypto.randomUUID().slice(0, 8), ext = png ? 'png' : 'jpg';
   fs.mkdirSync(FIMG, { recursive: true });
-  fs.writeFileSync(path.join(FIMG, id + '.jpg'), b);
-  res.json({ id });
+  fs.writeFileSync(path.join(FIMG, id + '.' + ext), b);
+  res.json({ id, ext });
 });
 // Người dùng gửi điều ước -> hàng chờ
 app.post('/api/wishes', (req, res) => {
   if (limited(req.ip)) return res.status(429).json({ error: 'Bạn gửi hơi nhanh, vui lòng thử lại sau ít phút' });
   if (pending.length >= 150) return res.status(400).json({ error: 'Hàng chờ đang đầy, vui lòng quay lại sau' });
   const b = req.body || {}, a = b.a && typeof b.a === 'object' ? b.a : {};
-  const w = { id: crypto.randomUUID().slice(0, 8), n: '', t: '', w: '', x: [], i: '', at: Date.now() };
+  const w = { id: crypto.randomUUID().slice(0, 8), n: '', t: '', w: '', x: [], i: '', pfh: 0, a: null, at: Date.now() };
+  let proof = null;
   for (const f of cfg.fields) {
     if (f.type === 'title' || f.type === 'image') continue;
     if (f.type === 'photo') {
-      if (typeof b.i === 'string' && /^data:image\/jpeg;base64,/.test(b.i) && b.i.length < 500000) w.i = b.i;
+      const isProof = f.role === 'proof', src = isProof ? b.pf : b.i, max = isProof ? 900000 : 500000;
+      if (typeof src === 'string' && /^data:image\/jpeg;base64,/.test(src) && src.length < max) { if (isProof) proof = src; else w.i = src; }
       else if (f.required) return res.status(400).json({ error: 'Vui lòng chọn ảnh: ' + f.label });
       continue;
     }
     let val = a[f.id];
     if (f.type === 'check') val = (Array.isArray(val) ? val.filter(x => f.options.includes(x)) : []).join(', ');
     else if (f.type === 'radio' || f.type === 'select') val = typeof val === 'string' && f.options.includes(val) ? val : '';
+    else if (f.type === 'number') { val = str(val, 20); if (val && !/\d/.test(val)) return res.status(400).json({ error: 'Số không hợp lệ: ' + f.label }); }
     else val = str(val, f.type === 'long' ? 600 : 200);
     if (!val) { if (f.required) return res.status(400).json({ error: 'Vui lòng điền: ' + f.label }); continue; }
     if (f.role === 'name') w.n = str(val, 40);
+    else if (f.role === 'amount') w.a = money(val);
     else if (f.role === 'thanks') w.t = str(val, 200);
     else if (f.role === 'wish') w.w = str(val, 240);
     else w.x.push({ l: f.label, v: val, s: f.show });
   }
   if (!w.n) return res.status(400).json({ error: 'Vui lòng nhập tên' });
+  if (proof) {
+    fs.mkdirSync(PROOF, { recursive: true });
+    fs.writeFileSync(path.join(PROOF, w.id + '.jpg'), Buffer.from(proof.split(',')[1], 'base64'));
+    w.pfh = 1;
+  }
+  noteHit(req.ip);
   pending.push(w); saveJson(WISHES, pending); broadcastPending();
   res.json({ ok: true });
 });
 // Admin: xem, duyệt, từ chối
 app.get('/api/wishes', auth, (req, res) => res.json(pending));
 app.delete('/api/wishes/:id', auth, (req, res) => {
+  fs.rmSync(path.join(PROOF, path.basename(req.params.id) + '.jpg'), { force: true });
   pending = pending.filter(w => w.id !== req.params.id);
   saveJson(WISHES, pending); broadcastPending(); res.json(pending);
 });
@@ -242,7 +294,11 @@ app.post('/api/wishes/:id/approve', auth, (req, res) => {
   const w = pending.find(x => x.id === req.params.id);
   if (!w) return res.status(404).json({ error: 'Không tìm thấy điều ước' });
   const b = req.body || {};
-  const orb = { id: w.id, n: str(b.n, 40) || w.n, t: str(b.t, 200), w: str(b.w, 240), c: COLORS[Math.floor(Math.random() * COLORS.length)], p: autoPos() };
+  const amt = b.a === undefined ? w.a : money(b.a);
+  const gift = amt !== null && amt >= cfg.giftMin; // >= mức quy định: hộp quà, thấp hơn: quả châu
+  const orb = { id: w.id, n: str(b.n, 40) || w.n, t: str(b.t, 200), w: str(b.w, 240), c: COLORS[Math.floor(Math.random() * COLORS.length)], p: gift ? autoGiftPos() : autoPos() };
+  if (gift) orb.k = 'g';
+  if (cfg.showAmount && amt !== null) orb.a = amt;
   const ex = (w.x || []).filter(e => e.s).slice(0, 10).map(e => ({ l: str(e.l, 200), v: str(e.v, 300) }));
   if (ex.length) orb.x = ex;
   if (w.i) {
@@ -251,10 +307,20 @@ app.post('/api/wishes/:id/approve', auth, (req, res) => {
     orb.h = 1;
   }
   orbs.push(orb); persist();
+  records.push({ id: w.id, n: orb.n, a: amt, k: gift ? 'g' : 'o', at: Date.now(), pf: w.pfh ? 1 : 0 });
+  saveJson(RECORDS, records);
   pending = pending.filter(x => x !== w); saveJson(WISHES, pending);
   broadcast(); broadcastPending();
   res.json({ orbs, pending });
 });
+// Admin: ảnh chuyển khoản (riêng tư), sổ đóng góp, form mặc định
+app.get('/api/proof/:id', auth, (req, res) => {
+  const f = path.join(PROOF, path.basename(req.params.id) + '.jpg');
+  if (!fs.existsSync(f)) return res.sendStatus(404);
+  res.sendFile(f);
+});
+app.get('/api/records', auth, (req, res) => res.json(records));
+app.get('/api/config/default', auth, (req, res) => res.json({ fields: DEFAULT_CFG.fields, intro: DEFAULT_CFG.intro, guide: DEFAULT_CFG.guide }));
 
 // Nhạc nền do bạn chọn (tải lên từ chế độ chỉnh sửa)
 app.get('/api/music', (req, res) => {

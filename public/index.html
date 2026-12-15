@@ -33,8 +33,25 @@ ol.steps{list-style:none;counter-reset:s;padding:0;margin:8px 0}
 .it input,.it textarea{margin:0 0 6px}
 .th{width:70px;height:70px;object-fit:cover;border-radius:8px;float:right;margin:0 0 6px 8px}
 .ov.top{z-index:8}
+.logos{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:4px}
+.logos img{height:36px;max-width:110px;object-fit:contain;filter:drop-shadow(0 1px 4px #0008)}
+.logos .ph{height:32px;min-width:84px;border:2px dashed #ffffff88;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;opacity:.85}
+#sub{margin:2px 0 0;font-size:12px;opacity:.9}
+.wall{position:fixed;right:14px;top:125px;bottom:100px;width:270px;display:none;flex-direction:column}
+.wall h3{margin:0 0 6px;font:600 26px "Dancing Script",cursive;color:var(--gold);text-shadow:0 2px 8px #000a;text-align:center}
+.wl{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+.wt{animation:up linear infinite}
+@keyframes up{to{transform:translateY(-50%)}}
+.wi{background:#fffaf0e6;color:#3a3a4a;border-radius:12px 4px 12px 4px;padding:8px 10px;margin:0 0 10px;font:13px/1.45 Mali,"Segoe Print",cursive;cursor:pointer;box-shadow:0 3px 10px #0006}
+.wi b{color:#e5262b;display:block}
+.wallm{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 122px);overflow:hidden;white-space:nowrap;background:#0006;padding:4px 0;display:none;pointer-events:none;font-size:13px}
+.wm{display:inline-block;padding-left:100%;animation:left linear infinite}
+@keyframes left{to{transform:translateX(-100%)}}
+@media(min-width:900px){.wall{display:flex}.wallm{display:none!important}}
+@media(max-width:899px){.wallm.on{display:block}}
+#lb img{max-width:100%;max-height:92vh;border-radius:10px}
 .wrap.wide{width:min(660px,100%)}
-.q{margin:14px 0}.ql{font-weight:600}.qd{font-size:13px;color:#6a7a8a;margin:2px 0 6px}
+.q{margin:14px 0}.ql{font-weight:600}.qd{font-size:13px;color:#6a7a8a;margin:2px 0 6px;white-space:pre-wrap}
 .qh{font:600 26px "Dancing Script",cursive;color:#e5262b;margin:6px 0}
 .fim{display:block;max-width:100%;border-radius:10px;margin:6px 0}
 .hdr{display:block;width:100%;border-radius:12px;margin:6px 0 10px}
@@ -74,10 +91,12 @@ input,textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:9px;borde
 <body>
 <canvas id="stage"></canvas>
 <canvas id="snow"></canvas>
-<header><h1>🎄 Cây thông tri ân 🎄</h1><p id="hint">Đang tải...</p><span class="badge" id="badge" hidden>CHẾ ĐỘ CHỈNH SỬA</span></header>
-<div class="btns"><button class="g" id="mus">🔇</button><button class="g" id="help">❓</button></div>
-<div class="dock"><div class="adm" id="adm" hidden><button class="g" id="pend">🕒 Chờ duyệt (0)</button><button class="g" id="cfgb">✏️ Sửa form</button><button class="g" id="pick">🎵 Chọn nhạc</button><input type="file" id="mf" accept="audio/*" hidden><button class="g" id="bak">⬇ Sao lưu</button></div><button class="cta" id="wishb">🎁 Góp điều ước</button></div>
-<div class="ov" id="card"><div class="wrap"><div class="paper"><div class="fr"><i class="tape"></i><img class="pic" id="cimg" alt="" style="display:none"><svg class="pic" id="cdood" viewBox="0 0 400 300"><rect width="400" height="300" fill="#dff1ff"/><circle cx="320" cy="62" r="28" fill="#ff9d3b"/><path d="M320 16v-8M320 108v8M274 62h-8M366 62h8M287 29l-6-6M353 95l6 6M353 29l6-6M287 95l-6 6" stroke="#ff9d3b" stroke-width="4" stroke-linecap="round"/><g fill="#fff" stroke="#6bb6e8" stroke-width="3"><circle cx="80" cy="70" r="20"/><circle cx="106" cy="58" r="26"/><circle cx="136" cy="72" r="18"/></g><path d="M0 225Q100 150 200 215T400 195V300H0Z" fill="#7fcf8a"/><path d="M0 265Q120 210 240 255T400 245V300H0Z" fill="#4fae62"/><rect x="296" y="172" width="10" height="52" fill="#8b5a2b"/><circle cx="301" cy="160" r="34" fill="#3f9a52"/><g fill="#ffd23f"><circle cx="60" cy="268" r="6"/><circle cx="120" cy="280" r="6"/><circle cx="190" cy="270" r="6"/></g><g fill="#ff7b9c"><circle cx="90" cy="275" r="5"/><circle cx="160" cy="282" r="5"/></g></svg></div><p class="hand" id="ct"></p><p class="hand wish" id="cw"></p><ul class="ex" id="cex"></ul><div class="row"><button class="bt" id="del" hidden>Xóa</button><button class="bt p" id="cx">Đóng</button></div><svg class="strip" viewBox="0 0 400 90"><path d="M5 80L85 28L140 80M120 80L200 16L285 80M265 80L340 32L395 80" fill="#e3f6e6" stroke="#4fae62" stroke-width="3" stroke-linejoin="round"/><circle cx="355" cy="14" r="9" fill="#ffd23f"/><g stroke="#555" stroke-width="2" stroke-linecap="round"><circle cx="60" cy="56" r="7" fill="#ffe0bd"/><path d="M60 63v14M52 70l8 3 8-3M60 77l-5 10M60 77l5 10" fill="none"/><circle cx="165" cy="58" r="7" fill="#ffe0bd"/><path d="M165 65v13M157 72l8 3 8-3M165 78l-5 9M165 78l5 9" fill="none"/><circle cx="262" cy="56" r="7" fill="#ffe0bd"/><path d="M262 63v14M254 70l8 3 8-3M262 77l-5 10M262 77l5 10" fill="none"/></g><path d="M52 51q8-10 16 0M157 53q8-10 16 0M254 51q8-10 16 0" stroke="#e5262b" stroke-width="3" fill="none"/></svg></div></div></div>
+<header><div class="logos" id="logos"></div><h1 id="stt">🎄 Cây thông tri ân 🎄</h1><p id="sub"></p><p id="hint">Đang tải...</p><span class="badge" id="badge" hidden>CHẾ ĐỘ CHỈNH SỬA</span></header>
+<aside class="wall" id="wallD"><h3>💌 Lời chúc yêu thương</h3><div class="wl"><div class="wt" id="wtD"></div></div></aside>
+<div class="wallm" id="wallM"><div class="wm" id="wtM"></div></div>
+<div class="btns"><button class="g" id="mus">🔇</button><button class="g" id="help">❓</button><button class="g" id="aboutb">ℹ️</button></div>
+<div class="dock"><div class="adm" id="adm" hidden><button class="g" id="pend">🕒 Chờ duyệt (0)</button><button class="g" id="recb">📒 Sổ góp</button><button class="g" id="cfgb">✏️ Sửa form</button><button class="g" id="pick">🎵 Chọn nhạc</button><input type="file" id="mf" accept="audio/*" hidden><button class="g" id="bak">⬇ Sao lưu</button></div><button class="cta" id="wishb">🎁 Góp điều ước</button></div>
+<div class="ov" id="card"><div class="wrap"><div class="paper"><div class="fr"><i class="tape"></i><img class="pic" id="cimg" alt="" style="display:none"><svg class="pic" id="cdood" viewBox="0 0 400 300"><rect width="400" height="300" fill="#dff1ff"/><circle cx="320" cy="62" r="28" fill="#ff9d3b"/><path d="M320 16v-8M320 108v8M274 62h-8M366 62h8M287 29l-6-6M353 95l6 6M353 29l6-6M287 95l-6 6" stroke="#ff9d3b" stroke-width="4" stroke-linecap="round"/><g fill="#fff" stroke="#6bb6e8" stroke-width="3"><circle cx="80" cy="70" r="20"/><circle cx="106" cy="58" r="26"/><circle cx="136" cy="72" r="18"/></g><path d="M0 225Q100 150 200 215T400 195V300H0Z" fill="#7fcf8a"/><path d="M0 265Q120 210 240 255T400 245V300H0Z" fill="#4fae62"/><rect x="296" y="172" width="10" height="52" fill="#8b5a2b"/><circle cx="301" cy="160" r="34" fill="#3f9a52"/><g fill="#ffd23f"><circle cx="60" cy="268" r="6"/><circle cx="120" cy="280" r="6"/><circle cx="190" cy="270" r="6"/></g><g fill="#ff7b9c"><circle cx="90" cy="275" r="5"/><circle cx="160" cy="282" r="5"/></g></svg></div><p class="hand" id="ct"></p><p class="hand wish" id="cw"></p><p class="qd" id="cam" style="text-align:center"></p><ul class="ex" id="cex"></ul><div class="row"><button class="bt" id="del" hidden>Xóa</button><button class="bt p" id="cx">Đóng</button></div><svg class="strip" viewBox="0 0 400 90"><path d="M5 80L85 28L140 80M120 80L200 16L285 80M265 80L340 32L395 80" fill="#e3f6e6" stroke="#4fae62" stroke-width="3" stroke-linejoin="round"/><circle cx="355" cy="14" r="9" fill="#ffd23f"/><g stroke="#555" stroke-width="2" stroke-linecap="round"><circle cx="60" cy="56" r="7" fill="#ffe0bd"/><path d="M60 63v14M52 70l8 3 8-3M60 77l-5 10M60 77l5 10" fill="none"/><circle cx="165" cy="58" r="7" fill="#ffe0bd"/><path d="M165 65v13M157 72l8 3 8-3M165 78l-5 9M165 78l5 9" fill="none"/><circle cx="262" cy="56" r="7" fill="#ffe0bd"/><path d="M262 63v14M254 70l8 3 8-3M262 77l-5 10M262 77l5 10" fill="none"/></g><path d="M52 51q8-10 16 0M157 53q8-10 16 0M254 51q8-10 16 0" stroke="#e5262b" stroke-width="3" fill="none"/></svg></div></div></div>
 <div class="ov" id="form"><div class="wrap"><div class="paper"><h2 class="ttl">Thêm quả cầu mới</h2>
 <label>Tên người quyên góp<input id="fn" maxlength="40" placeholder="VD: Nguyễn Văn An"></label>
 <label>Lời cảm ơn (để trống sẽ tự soạn)<textarea id="ft" rows="2" maxlength="200"></textarea></label>
@@ -89,6 +108,9 @@ input,textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:9px;borde
 <div class="row"><button class="bt" data-x>Hủy</button><button class="bt p" id="wfs"></button></div></div></div></div>
 <div class="ov" id="pendm"><div class="wrap"><div class="paper"><h2 class="ttl">Điều ước chờ duyệt</h2><div id="pl"></div><div class="row"><button class="bt p" data-x>Đóng</button></div></div></div></div>
 <div class="ov" id="cfgm"><div class="wrap wide"><div class="paper"><h2 class="ttl">Thiết kế form góp điều ước</h2><div id="cfb"></div><div class="row"><button class="bt" data-x>Hủy</button><button class="bt p" id="cfgs">Lưu form</button></div></div></div></div>
+<div class="ov" id="about"><div class="wrap"><div class="paper"><h2 class="ttl" id="abt"></h2><p class="hand wish" id="abx" style="white-space:pre-wrap;text-align:left"></p><p class="hand wish" id="abl" style="white-space:pre-line"></p><div class="row"><button class="bt" data-x>Đóng</button><button class="bt p" id="abw">🎁 Góp điều ước</button></div></div></div></div>
+<div class="ov" id="recm"><div class="wrap"><div class="paper"><h2 class="ttl">Sổ đóng góp</h2><div id="rl"></div><div class="row"><button class="bt" id="recx">⬇ Xuất CSV</button><button class="bt p" data-x>Đóng</button></div></div></div></div>
+<div class="ov top" id="lb"><img id="lbi" alt=""></div>
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -103,13 +125,13 @@ const COL=[0xd62839,0xf5c542,0x3a86ff,0xc77dff,0xff7b00,0x2ec4b6,0xff5d8f];
 function toast(m,ms){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),ms||3000)}
 async function api(m,u,b){const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json','x-edit-token':TOKEN},body:b?JSON.stringify(b):undefined});
 if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||'Có lỗi xảy ra')}return r}
-function setHint(){const n=DATA.length;$('hint').textContent=(EDIT?'Bấm vào thân cây để thêm quả cầu · ':'Chạm vào quả cầu để xem lời tri ân · ')+'kéo để xoay'+(n?` · ${n} người quyên góp`:' · chưa có quả cầu nào')}
+function setHint(){const g=DATA.filter(o=>o.k==='g').length,o=DATA.length-g;$('hint').textContent=(EDIT?'Bấm vào thân cây để thêm quả châu · ':'')+(DATA.length?`🔴 ${o} quả châu · 🎁 ${g} hộp quà · kéo để xoay`:'Kéo để xoay cây · chưa có quả nào, hãy là người đầu tiên!')}
 
 /* ---------- 3D ---------- */
 const cv=$('stage'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);
-let dist=13.5,tilt=.18;
+let dist=14.5,tilt=.18;
 scene.add(new THREE.AmbientLight(0xffffff,.7));
 const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(4,8,6);scene.add(dl);
 const pl=new THREE.PointLight(0xffd27a,1.2,16);pl.position.set(0,6,2);scene.add(pl);
@@ -134,12 +156,11 @@ const lead=new THREE.Mesh(new THREE.ConeGeometry(.3,1.3,8),new THREE.MeshStandar
 const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.3,.5,1.6,16),new THREE.MeshStandardMaterial({color:0x5b3a1e,roughness:1}));trunk.position.y=.4;tree.add(trunk);
 const skirt=new THREE.Mesh(new THREE.CylinderGeometry(1.7,2,.3,48),new THREE.MeshStandardMaterial({color:0xa4161a,roughness:.8}));skirt.position.y=-.22;tree.add(skirt);
 const fur=new THREE.Mesh(new THREE.TorusGeometry(1.85,.12,10,48),new THREE.MeshStandardMaterial({color:0xffffff,roughness:1}));fur.rotation.x=Math.PI/2;fur.position.y=-.06;tree.add(fur);
-const ground=new THREE.Mesh(new THREE.CylinderGeometry(4.5,4.5,.15,48),new THREE.MeshStandardMaterial({color:0xeaf3ff,roughness:1}));ground.position.y=-.45;scene.add(ground);
+const ground=new THREE.Mesh(new THREE.CylinderGeometry(6.2,6.2,.15,64),new THREE.MeshStandardMaterial({color:0xeaf3ff,roughness:1}));ground.position.y=-.45;scene.add(ground);
 function gift(x,z,w,h,c,rc,ry){const g=new THREE.Group(),m1=new THREE.MeshStandardMaterial({color:c,roughness:.5}),m2=new THREE.MeshStandardMaterial({color:rc,roughness:.4,metalness:.3});
 const bow=new THREE.Mesh(new THREE.TorusKnotGeometry(w*.12,w*.04,32,6),m2);bow.position.y=h/2+w*.1;
 g.add(new THREE.Mesh(new THREE.BoxGeometry(w,h,w),m1),new THREE.Mesh(new THREE.BoxGeometry(w*1.02,h*1.02,w*.18),m2),new THREE.Mesh(new THREE.BoxGeometry(w*.18,h*1.02,w*1.02),m2),bow);
 g.position.set(x,-.37+h/2,z);g.rotation.y=ry;tree.add(g)}
-gift(2.2,1.2,.8,.7,0xc8102e,0xf5c542,.4);gift(-2.1,1.5,.7,.9,0x1c7c4a,0xe8e8e8,-.3);gift(.5,2.6,.9,.6,0x3a86ff,0xf5c542,.2);gift(-1.2,-2.3,.8,.8,0xf5c542,0xc8102e,.7);gift(1.8,-1.9,.6,.55,0xc77dff,0xffffff,1);
 const pts=[];for(let i=0;i<=240;i++){const u=i/240,y=1.15+u*4.75,f=(y-H0)/(H1-H0),r=(2.7*(1-f)+.4)*.88+.12,a=u*Math.PI*12;pts.push(new THREE.Vector3(r*Math.cos(a),y+Math.sin(u*Math.PI*36)*.06,r*Math.sin(a)))}
 tree.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),480,.04,6,false),new THREE.MeshStandardMaterial({color:0xe8b923,metalness:.8,roughness:.3})));
 const lights=[],LC=[0xff4d4d,0xffd24d,0x5ad1ff,0xff7bd0,0x8dff6b];
@@ -152,12 +173,12 @@ star.position.set(0,7.05,-.07);tree.add(star);const sg=glow(0xffd27a,2.4,.9);sg.
 const proxy=new THREE.Mesh(new THREE.ConeGeometry(2.5,5.8,32),new THREE.MeshBasicMaterial({visible:false}));proxy.position.y=3.9;tree.add(proxy);
 const layers=[proxy];
 const orbs=[];
-function addOrn(d){const g=new THREE.Group(),m=new THREE.Mesh(new THREE.SphereGeometry(.26,24,16),new THREE.MeshStandardMaterial({color:d.c,metalness:.7,roughness:.2,emissive:d.c,emissiveIntensity:.25}));
+function addOrn(d){if(d.k==='g'){addGift(d);return}const g=new THREE.Group(),m=new THREE.Mesh(new THREE.SphereGeometry(.26,24,16),new THREE.MeshStandardMaterial({color:d.c,metalness:.7,roughness:.2,emissive:d.c,emissiveIntensity:.25}));
 const cap=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.1,12),new THREE.MeshStandardMaterial({color:0xf5c542,metalness:.9,roughness:.3}));cap.position.y=.28;
 g.add(m,cap);g.position.set(...d.p);m.userData={id:d.id,g};orbs.push(m);tree.add(g)}
 function sync(list){DATA=list;const ids=new Set(list.map(o=>o.id));
 for(let i=orbs.length-1;i>=0;i--)if(!ids.has(orbs[i].userData.id)){tree.remove(orbs[i].userData.g);orbs.splice(i,1)}
-list.forEach(d=>{if(!orbs.some(o=>o.userData.id===d.id))addOrn(d)});setHint()}
+list.forEach(d=>{if(!orbs.some(o=>o.userData.id===d.id))addOrn(d)});setHint();renderWall()}
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const s=$('snow');s.width=w;s.height=h}
 addEventListener('resize',size);size();
 
@@ -182,7 +203,7 @@ function setThanks(el,txt,name){el.textContent='';const i=name?txt.indexOf(name)
 el.append(txt.slice(0,i));const s=document.createElement('span');s.className='red';s.textContent=name;el.append(s,txt.slice(i+name.length))}
 function shrink(file,mx){return new Promise(ok=>{const im=new Image();im.onload=()=>{const k=document.createElement('canvas'),s=Math.min(1,(mx||720)/Math.max(im.width,im.height));k.width=im.width*s;k.height=im.height*s;k.getContext('2d').drawImage(im,0,0,k.width,k.height);ok(k.toDataURL('image/jpeg',.8))};im.src=URL.createObjectURL(file)})}
 function openCard(id,x,y){const d=DATA.find(o=>o.id===id);if(!d)return;curId=id;
-setThanks($('ct'),d.t||fill(THX[0],d.n),d.n);$('cw').textContent='“'+(d.w||fill(WISH[0],d.n))+'”';const ex=$('cex');ex.textContent='';(d.x||[]).forEach(e=>{const li=document.createElement('li');li.textContent=e.l+': '+e.v;ex.append(li)});
+setThanks($('ct'),d.t||fill(THX[0],d.n),d.n);$('cw').textContent='“'+(d.w||fill(WISH[0],d.n))+'”';$('cam').textContent=d.a!=null?'💝 Đã góp '+fmt(d.a):'';const ex=$('cex');ex.textContent='';(d.x||[]).forEach(e=>{const li=document.createElement('li');li.textContent=e.l+': '+e.v;ex.append(li)});
 const im=$('cimg');im.style.display=d.h?'block':'none';$('cdood').style.display=d.h?'none':'block';if(d.h)im.src='/img/'+d.id+'.jpg';
 $('del').hidden=!EDIT;$('card').classList.add('show');chime();burst(x,y)}
 $('cx').onclick=()=>$('card').classList.remove('show');
@@ -201,7 +222,7 @@ $('bak').onclick=async()=>{try{const b=await(await api('GET','/api/export')).blo
 (async function init(){checkTrack();
 if(TOKEN){try{await api('GET','/api/check');EDIT=true;$('badge').hidden=false;$('adm').hidden=false}catch{toast('Mã chỉnh sửa không đúng, đang ở chế độ xem')}}
 try{const r=await fetch('/api/orbs');sync(await r.json())}catch{setHint()}
-await loadCfg();showGuide();const es=new EventSource('/api/stream');es.onmessage=e=>sync(JSON.parse(e.data));es.addEventListener('pending',e=>{const n=+e.data;if(EDIT&&n>PN)toast('🕒 Có điều ước mới chờ duyệt');PN=n;updPend()});
+await loadCfg();renderSite();showGuide();const es=new EventSource('/api/stream');es.onmessage=e=>sync(JSON.parse(e.data));es.addEventListener('pending',e=>{const n=+e.data;if(EDIT&&n>PN)toast('🕒 Có điều ước mới chờ duyệt');PN=n;updPend()});
 })();
 
 /* ---------- Điều ước: form công khai, hàng chờ, duyệt ---------- */
@@ -232,6 +253,7 @@ if(f.role==='thanks')e.placeholder=fill(THX[0],'');
 if(f.role==='wish'){e.value=fill(pick(WISH),'');const d=h('button',{className:'bt',type:'button',textContent:'🎲 Đổi mẫu'});d.style.padding='2px 10px';
 d.onclick=()=>{const nf=c.fields.find(x=>x.role==='name');e.value=fill(pick(WISH),nf&&FV[nf.id]?FV[nf.id].get():'')};w.append(d)}
 w.append(e);FV[f.id]={get:()=>e.value.trim()}}
+else if(f.type==='number'){const e=h('input',{type:'text',inputMode:'numeric',maxLength:15,placeholder:'VD: 50000'});w.append(e);FV[f.id]={get:()=>e.value.trim()}}
 else if(f.type==='radio'||f.type==='check'){const ty=f.type==='radio'?'radio':'checkbox';
 f.options.forEach(o=>w.append(h('label',{className:'opt'},h('input',{type:ty,name:'r_'+f.id,value:o}),o)));
 FV[f.id]={get:()=>{const k=[...w.querySelectorAll('input:checked')].map(x=>x.value);return f.type==='radio'?(k[0]||''):k}}}
@@ -240,13 +262,13 @@ else if(f.type==='photo'){const e=h('input',{type:'file',accept:'image/*'});w.ap
 b.append(w)})}
 function openWish(){if(!CFG){toast('Chưa tải được form, vui lòng thử lại');return}PV=false;$('wform').classList.remove('top');renderForm();$('wform').classList.add('show');$('wform').querySelector('.paper').scrollTop=0}
 $('wishb').onclick=()=>{startMusic();openWish()};
-$('wfs').onclick=async()=>{if(PV){toast('Đây là bản xem trước, chưa gửi thật');return}const a={};let file=null;
+$('wfs').onclick=async()=>{if(PV){toast('Đây là bản xem trước, chưa gửi thật');return}const a={};let file=null,proof=null;
 for(const f of CFG.fields){const g=FV[f.id];if(!g)continue;const v=g.get();
-if(f.type==='photo'){file=v;if(f.required&&!v){toast('Vui lòng chọn ảnh: '+f.label);return}continue}
+if(f.type==='photo'){if(f.role==='proof')proof=v;else file=v;if(f.required&&!v){toast('Vui lòng chọn ảnh: '+f.label);return}continue}
 if(f.required&&(Array.isArray(v)?!v.length:!v)){toast('Vui lòng điền: '+f.label);return}a[f.id]=v}
 $('wfs').disabled=true;
-try{const i=file?await shrink(file):undefined;
-const r=await fetch('/api/wishes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,i})});
+try{const i=file?await shrink(file):undefined,pf=proof?await shrink(proof,1100):undefined;
+const r=await fetch('/api/wishes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,i,pf})});
 if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'Gửi thất bại, vui lòng thử lại');
 $('wform').classList.remove('show');chime();burst(innerWidth/2,innerHeight/2);toast(CFG.success,6000)}
 catch(e){toast(e.message)}finally{$('wfs').disabled=false}};
@@ -255,18 +277,21 @@ async function pendOpen(){try{renderPend(await(await api('GET','/api/wishes')).j
 $('pend').onclick=pendOpen;
 function renderPend(l){const box=$('pl');box.textContent='';PN=l.length;updPend();
 if(!l.length){box.textContent='Chưa có điều ước nào chờ duyệt 🎄';return}
-l.forEach(w=>{const d=document.createElement('div');d.className='it';
-if(w.i){const im=document.createElement('img');im.src=w.i;im.className='th';d.append(im)}
-const mk=(ph,v,tag)=>{const e=document.createElement(tag);e.value=v;e.placeholder=ph;e.maxLength=tag==='input'?40:240;if(tag!=='input')e.rows=2;d.append(e);return e};
-const n=mk('Tên',w.n,'input'),t=mk('Lời cảm ơn (để trống = tự soạn)',w.t,'textarea'),m=mk('Lời chúc',w.w,'textarea');
-(w.x||[]).forEach(e=>d.append(h('div',{className:'qd',textContent:e.l+': '+e.v+(e.s?' (hiện trên quả cầu)':'')})));const r=document.createElement('div');r.className='row';const no=document.createElement('button'),ok=document.createElement('button');
-no.className='bt';ok.className='bt p';no.textContent='✖ Từ chối';ok.textContent='✔ Duyệt lên cây';
+l.forEach(w=>{const d=h('div',{className:'it'});
+if(w.i)d.append(h('img',{className:'th',src:w.i,alt:''}));
+if(w.pfh){const pb=h('button',{className:'bt',type:'button',textContent:'🧾 Xem ảnh chuyển khoản',onclick:()=>showProof(w.id)});pb.style.marginBottom='8px';d.append(pb)}
+const mk=(ph,v,tag)=>{const e=h(tag,{value:v||'',placeholder:ph,maxLength:tag==='input'?40:240});if(tag!=='input')e.rows=2;d.append(e);return e};
+const n=mk('Tên',w.n,'input'),am=h('input',{value:w.a!=null?String(w.a):'',placeholder:'Số tiền (VNĐ)',inputMode:'numeric'}),tg=h('div',{className:'qd'});d.append(am,tg);
+const upd=()=>{const x=parseInt(am.value.replace(/\D/g,''),10);tg.textContent=isNaN(x)?'→ Quả châu trên cây (chưa có số tiền)':x>=CFG.giftMin?'→ 🎁 Hộp quà dưới gốc cây':'→ 🔴 Quả châu trên cây'};am.oninput=upd;upd();
+const t=mk('Lời cảm ơn (để trống = tự soạn)',w.t,'textarea'),m=mk('Lời chúc',w.w,'textarea');
+(w.x||[]).forEach(e=>d.append(h('div',{className:'qd',textContent:e.l+': '+e.v+(e.s?' (hiện trên quả cầu)':'')})));
+const r=h('div',{className:'row'}),no=h('button',{className:'bt',type:'button',textContent:'✖ Từ chối'}),ok=h('button',{className:'bt p',type:'button',textContent:'✔ Duyệt lên cây'});
 no.onclick=async()=>{if(!confirm('Từ chối điều ước này?'))return;try{renderPend(await(await api('DELETE','/api/wishes/'+w.id)).json())}catch(e){toast(e.message)}};
-ok.onclick=async()=>{try{const j=await(await api('POST','/api/wishes/'+w.id+'/approve',{n:n.value,t:t.value,w:m.value})).json();sync(j.orbs);renderPend(j.pending);chime();toast('Đã duyệt: quả cầu đã lên cây 🎄')}catch(e){toast(e.message)}};
+ok.onclick=async()=>{try{const j=await(await api('POST','/api/wishes/'+w.id+'/approve',{n:n.value,t:t.value,w:m.value,a:am.value})).json();sync(j.orbs);renderPend(j.pending);chime();toast('Đã duyệt lên cây 🎄')}catch(e){toast(e.message)}};
 r.append(no,ok);d.append(r);box.append(d)})}
 /* admin: thiết kế form kiểu Google Form */
 let DR=null;
-const TY=[['text','Trả lời ngắn'],['long','Đoạn văn'],['radio','Radio: chọn một'],['check','Checkbox: chọn nhiều'],['select','Danh sách thả xuống'],['photo','Tải ảnh lên'],['title','Tiêu đề / mô tả'],['image','Hình ảnh']],RL=[['','Không gắn'],['name','Tên người quyên góp (bắt buộc có 1)'],['thanks','Lời cảm ơn'],['wish','Lời chúc']],OPT=['radio','check','select'];
+const TY=[['text','Trả lời ngắn'],['long','Đoạn văn'],['radio','Radio: chọn một'],['check','Checkbox: chọn nhiều'],['select','Danh sách thả xuống'],['number','Số (VD: số tiền)'],['photo','Tải ảnh lên'],['title','Tiêu đề / mô tả'],['image','Hình ảnh']],RL=[['','Không gắn'],['name','Tên người quyên góp (bắt buộc có 1)'],['thanks','Lời cảm ơn'],['wish','Lời chúc']],OPT=['radio','check','select'];
 async function upImg(file){const d=await shrink(file,1000),b=await(await fetch(d)).blob(),r=await fetch('/api/formimg',{method:'POST',headers:{'x-edit-token':TOKEN,'Content-Type':'image/jpeg'},body:b});if(!r.ok)throw new Error('Tải ảnh thất bại');return(await r.json()).id}
 function pickImg(cb){const i=h('input',{type:'file',accept:'image/*'});i.onchange=async()=>{if(!i.files[0])return;try{toast('Đang tải ảnh...');cb(await upImg(i.files[0]));toast('Đã thêm ảnh ✔')}catch(e){toast(e.message)}};i.click()}
 function newField(t){return{id:'f'+Math.random().toString(36).slice(2,9),type:t,label:'',desc:'',required:false,options:OPT.includes(t)?['Lựa chọn 1','Lựa chọn 2']:[],img:'',role:'',show:false,_c:false}}
@@ -274,24 +299,24 @@ function mv(i,d){const j=i+d,a=DR.fields;if(j<0||j>=a.length)return;[a[i],a[j]]=
 function imgRow(get,set){const r=h('div',{className:'ir'});
 if(get()){const i=fimg(get());i.className='th2';r.append(i,h('button',{className:'bt',type:'button',textContent:'Xóa ảnh',onclick:()=>{set('');renderB()}}))}
 else r.append(h('button',{className:'bt',type:'button',textContent:'🖼 Thêm ảnh',onclick:()=>pickImg(id=>{set(id);renderB()})}));return r}
-function fld(l,v,fn,tag){const e=h(tag||'input',{value:v||'',maxLength:300});e.oninput=()=>fn(e.value);if(tag==='textarea')e.rows=2;return h('label',{},l,e)}
+function fld(l,v,fn,tag){const e=h(tag||'input',{value:v||'',maxLength:tag==='textarea'?2000:300});e.oninput=()=>fn(e.value);if(tag==='textarea')e.rows=2;return h('label',{},l,e)}
 function ck(l,get,set){const i=h('input',{type:'checkbox',checked:get()});i.onchange=()=>set(i.checked);return h('label',{className:'chk'},i,' '+l)}
 const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
 function previewForm(){PV=true;renderForm(DR);const w=$('wform');w.classList.add('top','show');w.querySelector('.paper').scrollTop=0}
 function renderB(){const box=$('cfb');box.textContent='';
-box.append(h('div',{className:'ql',textContent:'Ảnh hiển thị ở đầu form (người dùng thấy ngay khi mở form)'}),imgRow(()=>DR.headerImg,v=>DR.headerImg=v),fld('Tiêu đề form',DR.title,v=>DR.title=v),fld('Lời giới thiệu',DR.intro,v=>DR.intro=v,'textarea'),
+box.append(...siteSec(),h('div',{className:'ql',textContent:'Ảnh hiển thị ở đầu form (người dùng thấy ngay khi mở form)'}),imgRow(()=>DR.headerImg,v=>DR.headerImg=v),fld('Tiêu đề form',DR.title,v=>DR.title=v),fld('Lời giới thiệu',DR.intro,v=>DR.intro=v,'textarea'),
 h('div',{className:'ql',textContent:'Các mục trong form ('+DR.fields.length+'): thêm bao nhiêu tùy ý'}));
 DR.fields.forEach((f,i)=>{const c=h('div',{className:'it'}),tn=(TY.find(t=>t[0]===f.type)||['',''])[1];
 const hd=h('button',{className:'bt',type:'button',textContent:(f._c?'▸ ':'▾ ')+(i+1)+'. '+tn+(f.label?' — '+f.label.slice(0,40):''),onclick:()=>{f._c=!f._c;renderB()}});hd.style.cssText='width:100%;text-align:left;margin-bottom:6px';c.append(hd);
 if(!f._c){const sel=h('select',{});
 TY.forEach(([k,l])=>sel.append(h('option',{value:k,textContent:l,selected:k===f.type})));
-sel.onchange=()=>{f.type=sel.value;if(OPT.includes(f.type)&&!f.options.length)f.options=['Lựa chọn 1','Lựa chọn 2'];if(!['text','long'].includes(f.type))f.role='';renderB()};
+sel.onchange=()=>{f.type=sel.value;if(OPT.includes(f.type)&&!f.options.length)f.options=['Lựa chọn 1','Lựa chọn 2'];if(!(roleOpts(f.type)||[]).some(r=>r[0]===f.role))f.role='';renderB()};
 c.append(sel,fld(f.type==='image'?'Chú thích (tùy chọn)':f.type==='title'?'Tiêu đề':'Câu hỏi',f.label,v=>f.label=v));
 if(f.type!=='image')c.append(fld('Mô tả (tùy chọn)',f.desc,v=>f.desc=v));
 if(OPT.includes(f.type))c.append(fld('Các lựa chọn (mỗi dòng một lựa chọn, không giới hạn số lượng)',f.options.join('\n'),v=>f.options=lines(v),'textarea'));
-if(f.type==='text'||f.type==='long'){const r=h('select',{});RL.forEach(([k,l])=>r.append(h('option',{value:k,textContent:l,selected:k===f.role})));
-r.onchange=()=>{f.role=r.value;if(f.role){DR.fields.forEach(o=>{if(o!==f&&o.role===f.role)o.role=''});if(f.role==='name')f.required=true;f.show=false}renderB()};c.append(h('label',{},'Dùng làm',r))}
-const q=[...OPT,'text','long','photo'].includes(f.type);
+const ro=roleOpts(f.type);if(ro){const r=h('select',{});ro.forEach(([k,l])=>r.append(h('option',{value:k,textContent:l,selected:k===f.role})));
+r.onchange=()=>{f.role=r.value;if(f.role){DR.fields.forEach(o=>{if(o!==f&&o.role===f.role)o.role=''});if(['name','amount','proof'].includes(f.role))f.required=true;f.show=false}renderB()};c.append(h('label',{},'Dùng làm',r))}
+const q=[...OPT,'text','long','number','photo'].includes(f.type);
 if(q)c.append(ck('Bắt buộc',()=>f.required||f.role==='name',v=>f.required=v));
 if(q&&f.type!=='photo'&&!f.role)c.append(ck('Hiện câu trả lời này trên quả cầu',()=>f.show,v=>f.show=v));
 if(f.type!=='photo')c.append(h('div',{className:'ql',textContent:f.type==='image'?'Ảnh hiển thị trong form':'Ảnh kèm theo mục này (tùy chọn)'}),imgRow(()=>f.img,v=>f.img=v))}
@@ -299,10 +324,56 @@ const act=h('div',{className:'row'});
 [['⬆',()=>mv(i,-1)],['⬇',()=>mv(i,1)],['⧉',()=>{const d=JSON.parse(JSON.stringify(f));d.id=newField('text').id;d.role='';DR.fields.splice(i+1,0,d);renderB()}],['🗑',()=>{DR.fields.splice(i,1);renderB()}]].forEach(([t,fn])=>act.append(h('button',{className:'bt',type:'button',textContent:t,onclick:fn})));
 c.append(act);box.append(c)});
 const add=h('div',{className:'row'});[['＋ Câu hỏi','text'],['＋ Radio','radio'],['＋ Checkbox','check'],['＋ Tiêu đề / mô tả','title'],['＋ Chèn ảnh','image']].forEach(([l,t])=>add.append(h('button',{className:'bt p',type:'button',textContent:l,onclick:()=>{DR.fields.push(newField(t));renderB();const p=$('cfgm').querySelector('.paper');p.scrollTop=p.scrollHeight}})));
-add.append(h('button',{className:'bt',type:'button',textContent:'👁 Xem trước form',onclick:previewForm}));
+add.append(h('button',{className:'bt',type:'button',textContent:'👁 Xem trước form',onclick:previewForm}),h('button',{className:'bt',type:'button',textContent:'↺ Form mặc định (có số tiền + ảnh CK)',onclick:async()=>{if(!confirm('Thay các mục form hiện tại bằng form mặc định?'))return;try{const d=await(await api('GET','/api/config/default')).json();DR.fields=d.fields;DR.fields.forEach(f=>f._c=true);DR.intro=d.intro;DR.guide=d.guide;renderB()}catch(e){toast(e.message)}}}));
 box.append(add,fld('Chữ trên nút gửi',DR.submit,v=>DR.submit=v),fld('Thông báo sau khi gửi',DR.success,v=>DR.success=v,'textarea'),fld('Tiêu đề cửa sổ hướng dẫn',DR.guideTitle,v=>DR.guideTitle=v),fld('Các bước hướng dẫn (mỗi dòng một bước)',DR.guide.join('\n'),v=>DR.guide=lines(v),'textarea'))}
 $('cfgb').onclick=()=>{if(!CFG)return;DR=JSON.parse(JSON.stringify(CFG));DR.fields.forEach(f=>f._c=true);renderB();$('cfgm').classList.add('show')};
-$('cfgs').onclick=async()=>{try{CFG=await(await api('PUT','/api/config',DR)).json();$('cfgm').classList.remove('show');toast('Đã lưu form ✔')}catch(e){toast(e.message)}};
+$('cfgs').onclick=async()=>{try{CFG=await(await api('PUT','/api/config',DR)).json();renderSite();renderWall();$('cfgm').classList.remove('show');toast('Đã lưu form ✔')}catch(e){toast(e.message)}};
+/* ---------- Trang chủ, tầng quà, tường lời chúc, sổ đóng góp ---------- */
+const fmt=n=>Number(n).toLocaleString('vi-VN')+'đ';
+function roleOpts(t){if(t==='text'||t==='long')return[['','Không gắn'],['name','Tên người quyên góp (bắt buộc có 1)'],['thanks','Lời cảm ơn'],['wish','Lời chúc']];
+if(t==='number')return[['','Không gắn'],['amount','Số tiền quyên góp (quyết định quả châu / hộp quà)']];
+if(t==='photo')return[['','Ảnh hiển thị công khai trên thẻ'],['proof','Ảnh chuyển khoản (chỉ admin xem)']];return null}
+function renderSite(){const c=CFG;if(!c)return;$('stt').textContent='🎄 '+c.siteTitle+' 🎄';$('sub').textContent=c.siteSub;document.title=c.siteTitle;
+const L=$('logos');L.textContent='';c.logos.forEach((lg,i)=>{if(lg)L.append(h('img',{src:'/fimg/'+lg,alt:'logo '+(i+1)}));else if(EDIT)L.append(h('div',{className:'ph',textContent:'LOGO '+(i+1)}))})}
+function openAbout(){const c=CFG;if(!c)return;$('abt').textContent=c.aboutTitle;$('abx').textContent=c.about;
+$('abl').textContent='🔴 Dưới '+fmt(c.giftMin)+': 1 quả châu trên cây thông\n🎁 Từ '+fmt(c.giftMin)+' trở lên: 1 hộp quà dưới gốc cây';$('about').classList.add('show')}
+$('aboutb').onclick=e=>{e.stopPropagation();openAbout()};
+$('abw').onclick=()=>{$('about').classList.remove('show');openWish()};
+function addGift(d){const hs=[...d.id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),w=.55+(hs%30)/100,ht=.45+((hs>>5)%35)/100,C=[0xc8102e,0x1c7c4a,0x3a86ff,0xe8a317,0xc77dff,0xff7b00],Rb=[0xf5c542,0xffffff,0xc8102e];
+const g=new THREE.Group(),m1=new THREE.MeshStandardMaterial({color:C[hs%6],roughness:.5}),m2=new THREE.MeshStandardMaterial({color:Rb[(hs>>3)%3],roughness:.4,metalness:.3});
+const body=new THREE.Mesh(new THREE.BoxGeometry(w,ht,w),m1),bow=new THREE.Mesh(new THREE.TorusKnotGeometry(w*.13,w*.04,32,6),m2);bow.position.y=ht/2+w*.1;
+body.add(new THREE.Mesh(new THREE.BoxGeometry(w*1.03,ht*1.03,w*.18),m2),new THREE.Mesh(new THREE.BoxGeometry(w*.18,ht*1.03,w*1.03),m2),bow);
+g.add(body);g.position.set(d.p[0],-.37+ht/2,d.p[2]);g.rotation.y=(hs%628)/100;body.userData={id:d.id,g,gift:true};orbs.push(body);tree.add(g)}
+function renderWall(){const list=[...DATA].reverse(),D=$('wtD'),M=$('wtM');D.textContent='';M.textContent='';
+if(!list.length){D.style.animation='none';D.append(h('div',{className:'wi',textContent:'Hãy là người đầu tiên gửi lời chúc yêu thương 💌'}));$('wallM').classList.remove('on');return}
+const tx=d=>(d.w||fill(WISH[0],d.n)).slice(0,140);
+for(let k=0;k<2;k++)list.forEach(d=>D.append(h('div',{className:'wi',onclick:e=>openCard(d.id,e.clientX,e.clientY)},h('b',{textContent:(d.k==='g'?'🎁 ':'🔴 ')+d.n}),tx(d))));
+D.style.animation='';D.style.animationDuration=Math.max(18,list.length*6)+'s';
+M.textContent=list.map(d=>(d.k==='g'?'🎁 ':'🔴 ')+d.n+': '+tx(d)).join('   ✦   ');M.style.animationDuration=Math.max(20,M.textContent.length*.2)+'s';$('wallM').classList.add('on')}
+async function showProof(id){try{$('lbi').src=URL.createObjectURL(await(await api('GET','/api/proof/'+id)).blob());$('lb').classList.add('show')}catch(e){toast(e.message)}}
+let RECS=[];
+async function recOpen(){try{const l=await(await api('GET','/api/records')).json();RECS=l;const box=$('rl');box.textContent='';
+const sum=l.reduce((x,r)=>x+(r.a||0),0),g=l.filter(r=>r.k==='g').length;
+box.append(h('p',{className:'hand',textContent:'Tổng '+fmt(sum)+' · '+(l.length-g)+' quả châu · '+g+' hộp quà'}));
+[...l].reverse().forEach(r=>{const row=h('div',{className:'it'},h('b',{textContent:r.n}),' — '+(r.a!=null?fmt(r.a):'chưa rõ')+' — '+(r.k==='g'?'🎁':'🔴')+' ');
+if(r.pf)row.append(h('button',{className:'bt',type:'button',textContent:'Xem CK',onclick:()=>showProof(r.id)}));box.append(row)});
+$('recm').classList.add('show')}catch(e){toast(e.message)}}
+$('recb').onclick=recOpen;
+$('recx').onclick=()=>{const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';
+const rows=[['Thời gian','Tên','Số tiền','Loại'],...RECS.map(r=>[new Date(r.at).toLocaleString('vi-VN'),r.n,r.a==null?'':r.a,r.k==='g'?'Hộp quà':'Quả châu'])];
+const a=h('a',{href:URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'})),download:'so-dong-gop.csv'});a.click()};
+async function upLogo(file){const im=new Image();await new Promise(ok=>{im.onload=ok;im.src=URL.createObjectURL(file)});
+const k=document.createElement('canvas'),s=Math.min(1,320/Math.max(im.width,im.height));k.width=im.width*s;k.height=im.height*s;k.getContext('2d').drawImage(im,0,0,k.width,k.height);
+const b=await(await fetch(k.toDataURL('image/png'))).blob(),r=await fetch('/api/formimg',{method:'POST',headers:{'x-edit-token':TOKEN,'Content-Type':'image/png'},body:b});
+if(!r.ok)throw new Error('Tải logo thất bại');const j=await r.json();return j.id+'.'+j.ext}
+function siteSec(){const L=h('div',{className:'ir'});
+DR.logos.forEach((lg,i)=>{if(lg)L.append(h('img',{className:'th2',src:'/fimg/'+lg,alt:''}),h('button',{className:'bt',type:'button',textContent:'Xóa logo '+(i+1),onclick:()=>{DR.logos[i]='';renderB()}}));
+else L.append(h('button',{className:'bt',type:'button',textContent:'＋ Logo '+(i+1),onclick:()=>{const f=h('input',{type:'file',accept:'image/*'});f.onchange=async()=>{if(!f.files[0])return;try{toast('Đang tải logo...');DR.logos[i]=await upLogo(f.files[0]);renderB()}catch(e){toast(e.message)}};f.click()}}))});
+return[h('h3',{className:'qh',textContent:'Trang chủ'}),h('div',{className:'ql',textContent:'3 logo ở góc trên (không chọn thì ẩn)'}),L,
+fld('Tên trang',DR.siteTitle,v=>DR.siteTitle=v),fld('Dòng giới thiệu ngắn dưới tên trang',DR.siteSub,v=>DR.siteSub=v),
+fld('Tiêu đề cửa sổ giới thiệu (nút ℹ️)',DR.aboutTitle,v=>DR.aboutTitle=v),fld('Nội dung giới thiệu',DR.about,v=>DR.about=v,'textarea'),
+fld('Mức tối thiểu để nhận hộp quà (VNĐ). Thấp hơn mức này sẽ là quả châu',String(DR.giftMin),v=>DR.giftMin=parseInt(v.replace(/\D/g,''),10)||0),
+ck('Hiện số tiền trên thẻ của người quyên góp',()=>DR.showAmount,v=>DR.showAmount=v),h('h3',{className:'qh',textContent:'Form góp điều ước'})]}
 /* ---------- Hiệu ứng ---------- */
 function burst(x,y){const E=['🎁','⭐','🎅','🧒','👧','👦','🎄','✨','🔔','🎉'];
 for(let i=0;i<16;i++){const s=document.createElement('span');s.className='emo';s.textContent=pick(E);s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);
@@ -340,10 +411,10 @@ function chime(){if(!ac||!on)return;const t=ac.currentTime;[784,988,1319,1568].f
 function frame(t){requestAnimationFrame(frame);
 if(ptrs.size===0){idle++;if(idle>120)auto=true}
 if(auto)tree.rotation.y+=.003;
-cam.position.set(0,3.4+dist*Math.sin(tilt),dist*Math.cos(tilt));cam.lookAt(0,3,0);
+cam.position.set(0,4.1+dist*Math.sin(tilt),dist*Math.cos(tilt));cam.lookAt(0,3.7,0);
 lights.forEach(m=>m.material.opacity=.35+.65*Math.abs(Math.sin(t/380+m.userData.ph)));
 star.rotation.y=Math.sin(t/900)*.4;
-orbs.forEach((o,i)=>o.userData.g.rotation.z=Math.sin(t/700+i)*.05);
+orbs.forEach((o,i)=>{if(!o.userData.gift)o.userData.g.rotation.z=Math.sin(t/700+i)*.05});
 R.render(scene,cam);drawSnow(t)}
 requestAnimationFrame(frame);
 </script>
