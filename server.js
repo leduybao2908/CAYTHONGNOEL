@@ -46,7 +46,7 @@ const DEFAULT_CFG = {
     fld('f_qr', 'image', 'Mã QR chuyển khoản'),
     fld('f_proof', 'photo', 'Gửi ảnh chuyển khoản', { desc: 'Chụp màn hình giao dịch và gửi tại đây. Chỉ ban tổ chức xem, không hiển thị công khai.', required: true, role: 'proof' }),
     fld('f_wish', 'long', 'Điều ước của bạn', { required: true, role: 'wish' }),
-    fld('f_end', 'title', 'Cảm ơn bạn đã góp điều ước 💝')
+    fld('f_end', 'title', 'Cảm ơn bạn đã góp điều ước 💝', { size: 's' })
   ],
   guideTitle: 'Cách góp điều ước',
   guide: [
@@ -66,6 +66,7 @@ try { cfg = { ...DEFAULT_CFG, ...JSON.parse(fs.readFileSync(CFGF, 'utf8')) }; } 
 if (['f_name,f_thx,f_wish,f_photo', 'f_bank,f_name,f_amt,f_proof,f_thx,f_wish,f_photo'].includes(cfg.fields.map(f => f.id).join(','))) {
   cfg.fields = DEFAULT_CFG.fields; cfg.intro = DEFAULT_CFG.intro; cfg.guide = DEFAULT_CFG.guide;
 }
+cfg.fields.forEach(f => { if (f.id === 'f_end' && !f.size) f.size = 's'; }); // dòng cảm ơn cuối form: cỡ nhỏ
 cfg.logos = [(Array.isArray(cfg.logos) && cfg.logos.find(Boolean)) || '']; // chỉ còn 1 logo
 function saveJson(file, data) {
   const tmp = file + '.tmp';
@@ -165,6 +166,15 @@ app.post('/api/orbs', auth, (req, res) => {
   broadcast();
   res.json(orbs);
 });
+app.put('/api/orbs/:id', auth, (req, res) => { // sửa chữ trên thẻ đã duyệt
+  const o = orbs.find(x => x.id === req.params.id);
+  if (!o) return res.status(404).json({ error: 'Không tìm thấy' });
+  const b = req.body || {};
+  if (typeof b.n === 'string' && b.n.trim()) o.n = str(b.n, 40);
+  if (typeof b.t === 'string') o.t = str(b.t, 200);
+  if (typeof b.w === 'string') o.w = str(b.w, 240);
+  persist(); broadcast(); res.json(orbs);
+});
 app.delete('/api/orbs/:id', auth, (req, res) => {
   orbs = orbs.filter(o => o.id !== req.params.id);
   fs.rmSync(path.join(IMG, path.basename(req.params.id) + '.jpg'), { force: true });
@@ -186,7 +196,7 @@ function cleanFields(arr) {
     let id = typeof f.id === 'string' && /^[a-z0-9_]{1,16}$/i.test(f.id) ? f.id : '';
     if (!id || ids.has(id)) id = 'f' + crypto.randomUUID().slice(0, 8);
     ids.add(id);
-    const o = fld(id, f.type, str(f.label, 200), { desc: str(f.desc, 300), required: f.required === true, img: imgOk(f.img), show: f.show === true });
+    const o = fld(id, f.type, str(f.label, 200), { desc: str(f.desc, 300), required: f.required === true, img: imgOk(f.img), show: f.show === true, size: ['s', 'm', 'l'].includes(f.size) ? f.size : 'm' });
     if (f.type !== 'image' && !o.label) return { error: 'Mỗi mục cần có tiêu đề hoặc câu hỏi' };
     if (['radio', 'check', 'select'].includes(o.type)) {
       o.options = (Array.isArray(f.options) ? f.options : []).map(x => str(x, 100)).filter(Boolean).slice(0, 100);
@@ -337,5 +347,7 @@ app.post('/api/music', auth, express.raw({ type: () => true, limit: '25mb' }), (
 });
 app.use('/fimg', express.static(FIMG, { maxAge: '7d' }));
 app.use('/img', express.static(IMG, { maxAge: '7d' }));
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'), {
+  setHeaders: (res, f) => { if (f.endsWith('.txt')) res.set('Cache-Control', 'no-store'); } // sửa mẫu là có hiệu lực ngay
+}));
 app.listen(PORT, '0.0.0.0', () => console.log('Chạy tại cổng ' + PORT));

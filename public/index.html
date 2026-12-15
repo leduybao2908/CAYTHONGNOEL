@@ -55,6 +55,8 @@ ol.steps{list-style:none;counter-reset:s;padding:0;margin:8px 0}
 .q{margin:14px 0}.ql{font-weight:600}.qd{font-size:13px;color:#6a7a8a;margin:2px 0 6px;white-space:pre-wrap}
 .qh{font:600 26px "Dancing Script",cursive;color:#e5262b;margin:6px 0}
 .q:last-child .qh{text-align:center}
+.qh.sz-s{font:600 16px Mali,"Segoe Print",cursive;margin:2px 0}
+.qh.sz-l{font-size:36px}
 .fim{display:block;max-width:100%;border-radius:10px;margin:6px 0}
 .hdr{display:block;width:100%;border-radius:12px;margin:6px 0 10px}
 .opt{display:flex;align-items:center;font-weight:400;margin:4px 0}.opt input{width:auto;margin:0 8px 0 0}
@@ -98,7 +100,7 @@ input,textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:9px;borde
 <div class="wallm" id="wallM"><div class="wm" id="wtM"></div></div>
 <div class="btns"><button class="g" id="mus">🔇</button><button class="g" id="help">❓</button><button class="g" id="aboutb">ℹ️</button></div>
 <div class="dock"><div class="adm" id="adm" hidden><button class="g" id="pend">🕒 Chờ duyệt (0)</button><button class="g" id="recb">📒 Sổ góp</button><button class="g" id="cfgb">✏️ Sửa form</button><button class="g" id="pick">🎵 Chọn nhạc</button><input type="file" id="mf" accept="audio/*" hidden><button class="g" id="bak">⬇ Sao lưu</button></div><button class="cta" id="wishb">🎁 Góp điều ước</button></div>
-<div class="ov" id="card"><div class="wrap"><div class="paper"><div class="fr"><i class="tape"></i><img class="pic" id="cimg" alt="" style="display:none"><svg class="pic" id="cdood" viewBox="0 0 400 300"><rect width="400" height="300" fill="#dff1ff"/><circle cx="320" cy="62" r="28" fill="#ff9d3b"/><path d="M320 16v-8M320 108v8M274 62h-8M366 62h8M287 29l-6-6M353 95l6 6M353 29l6-6M287 95l-6 6" stroke="#ff9d3b" stroke-width="4" stroke-linecap="round"/><g fill="#fff" stroke="#6bb6e8" stroke-width="3"><circle cx="80" cy="70" r="20"/><circle cx="106" cy="58" r="26"/><circle cx="136" cy="72" r="18"/></g><path d="M0 225Q100 150 200 215T400 195V300H0Z" fill="#7fcf8a"/><path d="M0 265Q120 210 240 255T400 245V300H0Z" fill="#4fae62"/><rect x="296" y="172" width="10" height="52" fill="#8b5a2b"/><circle cx="301" cy="160" r="34" fill="#3f9a52"/><g fill="#ffd23f"><circle cx="60" cy="268" r="6"/><circle cx="120" cy="280" r="6"/><circle cx="190" cy="270" r="6"/></g><g fill="#ff7b9c"><circle cx="90" cy="275" r="5"/><circle cx="160" cy="282" r="5"/></g></svg></div><p class="hand" id="ct"></p><p class="hand wish" id="cw"></p><p class="qd" id="cam" style="text-align:center"></p><ul class="ex" id="cex"></ul><div class="row"><button class="bt" id="del" hidden>Xóa</button><button class="bt p" id="cx">Đóng</button></div><svg class="strip" viewBox="0 0 400 90"><path d="M5 80L85 28L140 80M120 80L200 16L285 80M265 80L340 32L395 80" fill="#e3f6e6" stroke="#4fae62" stroke-width="3" stroke-linejoin="round"/><circle cx="355" cy="14" r="9" fill="#ffd23f"/><g stroke="#555" stroke-width="2" stroke-linecap="round"><circle cx="60" cy="56" r="7" fill="#ffe0bd"/><path d="M60 63v14M52 70l8 3 8-3M60 77l-5 10M60 77l5 10" fill="none"/><circle cx="165" cy="58" r="7" fill="#ffe0bd"/><path d="M165 65v13M157 72l8 3 8-3M165 78l-5 9M165 78l5 9" fill="none"/><circle cx="262" cy="56" r="7" fill="#ffe0bd"/><path d="M262 63v14M254 70l8 3 8-3M262 77l-5 10M262 77l5 10" fill="none"/></g><path d="M52 51q8-10 16 0M157 53q8-10 16 0M254 51q8-10 16 0" stroke="#e5262b" stroke-width="3" fill="none"/></svg></div></div></div>
+<div class="ov" id="card"><div class="wrap"><div class="paper"><div class="fr"><i class="tape"></i><img class="pic" id="cimg" alt="" style="display:none"><svg class="pic" id="cdood" viewBox="0 0 400 300"><rect width="400" height="300" fill="#dff1ff"/><circle cx="320" cy="62" r="28" fill="#ff9d3b"/><path d="M320 16v-8M320 108v8M274 62h-8M366 62h8M287 29l-6-6M353 95l6 6M353 29l6-6M287 95l-6 6" stroke="#ff9d3b" stroke-width="4" stroke-linecap="round"/><g fill="#fff" stroke="#6bb6e8" stroke-width="3"><circle cx="80" cy="70" r="20"/><circle cx="106" cy="58" r="26"/><circle cx="136" cy="72" r="18"/></g><path d="M0 225Q100 150 200 215T400 195V300H0Z" fill="#7fcf8a"/><path d="M0 265Q120 210 240 255T400 245V300H0Z" fill="#4fae62"/><rect x="296" y="172" width="10" height="52" fill="#8b5a2b"/><circle cx="301" cy="160" r="34" fill="#3f9a52"/><g fill="#ffd23f"><circle cx="60" cy="268" r="6"/><circle cx="120" cy="280" r="6"/><circle cx="190" cy="270" r="6"/></g><g fill="#ff7b9c"><circle cx="90" cy="275" r="5"/><circle cx="160" cy="282" r="5"/></g></svg></div><p class="hand" id="ct"></p><p class="hand wish" id="cw"></p><p class="qd" id="cam" style="text-align:center"></p><ul class="ex" id="cex"></ul><div class="row"><button class="bt" id="rew" hidden>🎲 Đổi theo mẫu</button><button class="bt" id="del" hidden>Xóa</button><button class="bt p" id="cx">Đóng</button></div><svg class="strip" viewBox="0 0 400 90"><path d="M5 80L85 28L140 80M120 80L200 16L285 80M265 80L340 32L395 80" fill="#e3f6e6" stroke="#4fae62" stroke-width="3" stroke-linejoin="round"/><circle cx="355" cy="14" r="9" fill="#ffd23f"/><g stroke="#555" stroke-width="2" stroke-linecap="round"><circle cx="60" cy="56" r="7" fill="#ffe0bd"/><path d="M60 63v14M52 70l8 3 8-3M60 77l-5 10M60 77l5 10" fill="none"/><circle cx="165" cy="58" r="7" fill="#ffe0bd"/><path d="M165 65v13M157 72l8 3 8-3M165 78l-5 9M165 78l5 9" fill="none"/><circle cx="262" cy="56" r="7" fill="#ffe0bd"/><path d="M262 63v14M254 70l8 3 8-3M262 77l-5 10M262 77l5 10" fill="none"/></g><path d="M52 51q8-10 16 0M157 53q8-10 16 0M254 51q8-10 16 0" stroke="#e5262b" stroke-width="3" fill="none"/></svg></div></div></div>
 <div class="ov" id="form"><div class="wrap"><div class="paper"><h2 class="ttl">Thêm quả cầu mới</h2>
 <label>Tên người quyên góp<input id="fn" maxlength="40" placeholder="VD: Nguyễn Văn An"></label>
 <label>Lời cảm ơn (để trống sẽ tự soạn)<textarea id="ft" rows="2" maxlength="200"></textarea></label>
@@ -115,13 +117,12 @@ input,textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:9px;borde
 <div class="ov top" id="lb"><img id="lbi" alt=""></div>
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="/mau-loi-chuc.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const TOKEN=new URLSearchParams(location.search).get('edit')||'';
 let EDIT=false,DATA=[];
-const WISH=window.MAU_LOI_CHUC&&window.MAU_LOI_CHUC.length?window.MAU_LOI_CHUC:["Chúc {n} một mùa Giáng Sinh ấm áp và hạnh phúc!"]; // mẫu nằm trong public/mau-loi-chuc.js
-const THX=window.MAU_LOI_CAM_ON&&window.MAU_LOI_CAM_ON.length?window.MAU_LOI_CAM_ON:["Chân thành cảm ơn {n} đã chung tay sẻ chia yêu thương!"];
+const WISH=["Chúc {n} một mùa Giáng Sinh ấm áp, an lành và ngập tràn niềm vui!"]; // được thay bằng mẫu trong public/mau-loi-chuc.txt
+const THX=["Chân thành cảm ơn {n} đã chung tay sẻ chia yêu thương!"];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const byId=(a,id)=>a[[...String(id)].reduce((x,c)=>(x*31+c.charCodeAt(0))>>>0,7)%a.length]; // mỗi người một mẫu cố định
 const fill=(s,n)=>s.replace(/\{n\}/g,n||'bạn');
@@ -209,7 +210,9 @@ function shrink(file,mx){return new Promise(ok=>{const im=new Image();im.onload=
 function openCard(id,x,y){const d=DATA.find(o=>o.id===id);if(!d)return;curId=id;
 setThanks($('ct'),d.t||fill(byId(THX,d.id),d.n),d.n);$('cw').textContent='“'+(d.w||fill(byId(WISH,d.id),d.n))+'”';$('cam').textContent=d.a!=null?'💝 Đã góp '+fmt(d.a):'';const ex=$('cex');ex.textContent='';(d.x||[]).forEach(e=>{const li=document.createElement('li');li.textContent=e.l+': '+e.v;ex.append(li)});
 const im=$('cimg');im.style.display=d.h?'block':'none';$('cdood').style.display=d.h?'none':'block';if(d.h)im.src='/img/'+d.id+'.jpg';
-$('del').hidden=!EDIT;$('card').classList.add('show');chime();burst(x,y)}
+$('del').hidden=!EDIT;$('rew').hidden=!EDIT;$('card').classList.add('show');chime();burst(x,y)}
+$('rew').onclick=async()=>{const d=DATA.find(o=>o.id===curId);if(!d)return;const w=fill(pick(WISH),d.n),t=fill(pick(THX),d.n);
+try{sync(await(await api('PUT','/api/orbs/'+curId,{w,t})).json());setThanks($('ct'),t,d.n);$('cw').textContent='“'+w+'”';toast('Đã đổi theo mẫu hiện tại')}catch(e){toast(e.message)}};
 $('cx').onclick=()=>$('card').classList.remove('show');
 $('card').onclick=e=>{if(e.target.id==='card')$('card').classList.remove('show')};
 $('del').onclick=async()=>{if(!confirm('Xóa quả cầu này?'))return;
@@ -223,7 +226,11 @@ $('form').classList.remove('show');chime();toast('Đã thêm quả cầu')}catch
 $('bak').onclick=async()=>{try{const b=await(await api('GET','/api/export')).blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='orbs-backup.json';a.click()}catch(e){toast(e.message)}};
 
 /* ---------- Kết nối server ---------- */
-(async function init(){checkTrack();
+async function loadTpl(){try{const r=await fetch('/mau-loi-chuc.txt',{cache:'no-store'});if(!r.ok)return;let sec=null;const W=[],T=[];
+(await r.text()).split(/\r?\n/).forEach(l=>{l=l.normalize('NFC').trim();if(!l||l[0]==='#')return;
+if(l[0]==='['){const u=l.toUpperCase();sec=u.includes('CHÚC')?W:u.includes('CẢM')?T:null;return}if(sec)sec.push(l)});
+if(W.length)WISH.splice(0,WISH.length,...W);if(T.length)THX.splice(0,THX.length,...T)}catch(e){}}
+(async function init(){checkTrack();await loadTpl();
 if(TOKEN){try{await api('GET','/api/check');EDIT=true;$('badge').hidden=false;$('adm').hidden=false}catch{toast('Mã chỉnh sửa không đúng, đang ở chế độ xem')}}
 try{const r=await fetch('/api/orbs');sync(await r.json())}catch{setHint()}
 await loadCfg();renderSite();showGuide();const es=new EventSource('/api/stream');es.onmessage=e=>sync(JSON.parse(e.data));es.addEventListener('pending',e=>{const n=+e.data;if(EDIT&&n>PN)toast('🕒 Có điều ước mới chờ duyệt');PN=n;updPend()});
@@ -248,22 +255,23 @@ function renderForm(c){c=c||CFG;const b=$('wb');b.textContent='';FV={};
 $('wtl').textContent='🎁 '+c.title;$('win').textContent=c.intro;$('wfs').textContent=c.submit;
 const hd=$('whd');hd.style.display=c.headerImg?'block':'none';if(c.headerImg)hd.src='/fimg/'+c.headerImg+'.jpg';
 c.fields.forEach(f=>{if(f.type==='image'&&!f.img){if(PV)b.append(h('div',{className:'qd',textContent:'[Chỗ đặt ảnh “'+(f.label||'ảnh')+'”. Chưa có ảnh nên người dùng sẽ không thấy mục này]'}));return}const w=h('div',{className:'q'});
-if(f.type==='title')w.append(h('h3',{className:'qh',textContent:f.label}));
+if(f.type==='title')w.append(h('h3',{className:'qh'+(f.size==='s'?' sz-s':f.size==='l'?' sz-l':''),textContent:f.label}));
 else if(f.label){const l=h('div',{className:'ql',textContent:f.label});if(f.required)l.append(h('span',{className:'red',textContent:' *'}));w.append(l)}
 if(f.desc)w.append(h('p',{className:'qd',textContent:f.desc}));
 if(f.img)w.append(fimg(f.img));
 if(f.type==='text'||f.type==='long'){const e=h(f.type==='long'?'textarea':'input',{maxLength:f.type==='long'?600:f.role==='name'?40:200});if(f.type==='long')e.rows=3;
 if(f.role==='thanks')e.placeholder=fill(THX[0],'');
-if(f.role==='wish'){e.value=fill(pick(WISH),'');const d=h('button',{className:'bt',type:'button',textContent:'🎲 Đổi mẫu'});d.style.padding='2px 10px';
-d.onclick=()=>{const nf=c.fields.find(x=>x.role==='name');e.value=fill(pick(WISH),nf&&FV[nf.id]?FV[nf.id].get():'')};w.append(d)}
-w.append(e);FV[f.id]={get:()=>e.value.trim()}}
+if(f.role==='wish'){let tp=pick(WISH),auto=true;const nm=()=>{const nf=c.fields.find(x=>x.role==='name');return nf&&FV[nf.id]?FV[nf.id].get():''};
+const put=()=>{e.value=fill(tp,nm())};put();e.oninput=()=>{auto=false};e._refresh=()=>{if(auto)put()};
+const d=h('button',{className:'bt',type:'button',textContent:'🎲 Đổi mẫu'});d.style.padding='2px 10px';d.onclick=()=>{tp=pick(WISH);auto=true;put()};w.append(d)}
+w.append(e);FV[f.id]={get:()=>e.value.trim(),el:e,refresh:e._refresh}}
 else if(f.type==='number'){const e=h('input',{type:'text',inputMode:'numeric',maxLength:15,placeholder:'VD: 50000'});w.append(e);FV[f.id]={get:()=>e.value.trim()}}
 else if(f.type==='radio'||f.type==='check'){const ty=f.type==='radio'?'radio':'checkbox';
 f.options.forEach(o=>w.append(h('label',{className:'opt'},h('input',{type:ty,name:'r_'+f.id,value:o}),o)));
 FV[f.id]={get:()=>{const k=[...w.querySelectorAll('input:checked')].map(x=>x.value);return f.type==='radio'?(k[0]||''):k}}}
 else if(f.type==='select'){const e=h('select',{});e.append(h('option',{value:'',textContent:'— Chọn —'}),...f.options.map(o=>h('option',{value:o,textContent:o})));w.append(e);FV[f.id]={get:()=>e.value}}
 else if(f.type==='photo'){const e=h('input',{type:'file',accept:'image/*'});w.append(e);FV[f.id]={get:()=>e.files[0]||null}}
-b.append(w)})}
+b.append(w)});const nf=c.fields.find(x=>x.role==='name'),wf=c.fields.find(x=>x.role==='wish');if(nf&&wf&&FV[nf.id]&&FV[wf.id]&&FV[wf.id].refresh)FV[nf.id].el.addEventListener('input',FV[wf.id].refresh)}
 function openWish(){if(!CFG){toast('Chưa tải được form, vui lòng thử lại');return}PV=false;$('wform').classList.remove('top');$('wedit').hidden=!EDIT;renderForm();$('wform').classList.add('show');$('wform').querySelector('.paper').scrollTop=0}
 $('wishb').onclick=()=>{startMusic();openWish()};
 $('wfs').onclick=async()=>{if(PV){toast('Đây là bản xem trước, chưa gửi thật');return}const a={};let file=null,proof=null;
@@ -316,6 +324,7 @@ if(!f._c){const sel=h('select',{});
 TY.forEach(([k,l])=>sel.append(h('option',{value:k,textContent:l,selected:k===f.type})));
 sel.onchange=()=>{f.type=sel.value;if(OPT.includes(f.type)&&!f.options.length)f.options=['Lựa chọn 1','Lựa chọn 2'];if(!(roleOpts(f.type)||[]).some(r=>r[0]===f.role))f.role='';renderB()};
 c.append(sel,fld(f.type==='image'?'Chú thích (tùy chọn)':f.type==='title'?'Tiêu đề':'Câu hỏi',f.label,v=>f.label=v));
+if(f.type==='title'){const z=h('select',{});[['s','Nhỏ'],['m','Vừa'],['l','Lớn']].forEach(([k,l])=>z.append(h('option',{value:k,textContent:l,selected:(f.size||'m')===k})));z.onchange=()=>{f.size=z.value};c.append(h('label',{},'Cỡ chữ',z))}
 if(f.type!=='image')c.append(fld('Mô tả (tùy chọn)',f.desc,v=>f.desc=v));
 if(OPT.includes(f.type))c.append(fld('Các lựa chọn (mỗi dòng một lựa chọn, không giới hạn số lượng)',f.options.join('\n'),v=>f.options=lines(v),'textarea'));
 const ro=roleOpts(f.type);if(ro){const r=h('select',{});ro.forEach(([k,l])=>r.append(h('option',{value:k,textContent:l,selected:k===f.role})));
