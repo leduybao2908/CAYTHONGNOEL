@@ -30,7 +30,7 @@ const fld = (id, type, label, extra = {}) => ({ id, type, label, desc: '', requi
 const DEFAULT_CFG = {
   siteTitle: 'Cây thông tri ân',
   siteSub: 'Mỗi tấm lòng là một món quà trên cây thông Giáng Sinh',
-  logos: ['', '', ''],
+  logos: [''],
   aboutTitle: 'Giới thiệu chương trình',
   about: 'Cây thông tri ân là nơi lưu giữ những tấm lòng sẻ chia trong mùa Giáng Sinh này.\nMỗi người góp sức sẽ có một món quà riêng trên cây, kèm lời chúc yêu thương được gửi đến mọi người.',
   giftMin: 29000,
@@ -66,7 +66,7 @@ try { cfg = { ...DEFAULT_CFG, ...JSON.parse(fs.readFileSync(CFGF, 'utf8')) }; } 
 if (['f_name,f_thx,f_wish,f_photo', 'f_bank,f_name,f_amt,f_proof,f_thx,f_wish,f_photo'].includes(cfg.fields.map(f => f.id).join(','))) {
   cfg.fields = DEFAULT_CFG.fields; cfg.intro = DEFAULT_CFG.intro; cfg.guide = DEFAULT_CFG.guide;
 }
-if (!Array.isArray(cfg.logos) || cfg.logos.length !== 3) cfg.logos = ['', '', ''];
+cfg.logos = [(Array.isArray(cfg.logos) && cfg.logos.find(Boolean)) || '']; // chỉ còn 1 logo
 function saveJson(file, data) {
   const tmp = file + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify(data));
@@ -220,7 +220,7 @@ app.put('/api/config', auth, (req, res) => {
     if (typeof b[k] === 'string' && b[k].trim()) c[k] = b[k].trim().slice(0, 300);
   if (b.headerImg !== undefined) c.headerImg = imgOk(b.headerImg);
   for (const k of ['siteSub', 'about']) if (typeof b[k] === 'string') c[k] = b[k].trim().slice(0, k === 'about' ? 2000 : 300);
-  if (Array.isArray(b.logos)) c.logos = [0, 1, 2].map(i => logoOk(b.logos[i]));
+  if (Array.isArray(b.logos)) c.logos = [logoOk(b.logos.find(Boolean))];
   if (b.giftMin !== undefined && b.giftMin !== '' && Number.isFinite(+b.giftMin) && +b.giftMin >= 0) c.giftMin = Math.floor(Math.min(+b.giftMin, 1e9));
   if (typeof b.showAmount === 'boolean') c.showAmount = b.showAmount;
   if (Array.isArray(b.guide)) {

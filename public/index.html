@@ -36,6 +36,7 @@ ol.steps{list-style:none;counter-reset:s;padding:0;margin:8px 0}
 .logos{display:flex;justify-content:flex-start;align-items:center;gap:10px;margin:0 -46px 4px}
 .logos img{height:36px;max-width:90px;object-fit:contain;filter:drop-shadow(0 1px 4px #0008)}
 .logos .ph{height:32px;min-width:64px;padding:0 8px;border:2px dashed #ffffff88;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;opacity:.85}
+@media(max-width:600px){.logos img{height:24px;max-width:60px}.logos .ph{height:22px;min-width:40px;padding:0 6px;font-size:9px;border-width:1px}.logos{margin-bottom:2px}}
 #sub{margin:2px 0 0;font-size:12px;opacity:.9}
 .wall{position:fixed;right:14px;top:125px;bottom:100px;width:270px;display:none;flex-direction:column}
 .wall h3{margin:0 0 6px;font:600 26px "Dancing Script",cursive;color:var(--gold);text-shadow:0 2px 8px #000a;text-align:center}
@@ -114,13 +115,15 @@ input,textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:9px;borde
 <div class="ov top" id="lb"><img id="lbi" alt=""></div>
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/mau-loi-chuc.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const TOKEN=new URLSearchParams(location.search).get('edit')||'';
 let EDIT=false,DATA=[];
-const WISH=["Chúc {n} một mùa Giáng Sinh ấm áp, an lành và ngập tràn niềm vui bên người thân yêu!","Mong những điều tốt đẹp nhất sẽ đến với {n} trong dịp Noel và suốt năm mới!","Chúc {n} luôn mạnh khỏe, hạnh phúc và may mắn. Merry Christmas! 🎅","Giáng Sinh vui vẻ! Chúc {n} và gia đình một năm mới bình an, thịnh vượng."];
-const THX=["Chân thành cảm ơn {n} đã chung tay sẻ chia yêu thương. Tấm lòng của bạn thắp sáng mùa đông này!","Thay mặt mọi người, xin gửi lời cảm ơn sâu sắc đến {n} vì sự đóng góp quý báu."];
+const WISH=window.MAU_LOI_CHUC&&window.MAU_LOI_CHUC.length?window.MAU_LOI_CHUC:["Chúc {n} một mùa Giáng Sinh ấm áp và hạnh phúc!"]; // mẫu nằm trong public/mau-loi-chuc.js
+const THX=window.MAU_LOI_CAM_ON&&window.MAU_LOI_CAM_ON.length?window.MAU_LOI_CAM_ON:["Chân thành cảm ơn {n} đã chung tay sẻ chia yêu thương!"];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+const byId=(a,id)=>a[[...String(id)].reduce((x,c)=>(x*31+c.charCodeAt(0))>>>0,7)%a.length]; // mỗi người một mẫu cố định
 const fill=(s,n)=>s.replace(/\{n\}/g,n||'bạn');
 const COL=[0xd62839,0xf5c542,0x3a86ff,0xc77dff,0xff7b00,0x2ec4b6,0xff5d8f];
 function toast(m,ms){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),ms||3000)}
@@ -204,7 +207,7 @@ function setThanks(el,txt,name){el.textContent='';const i=name?txt.indexOf(name)
 el.append(txt.slice(0,i));const s=document.createElement('span');s.className='red';s.textContent=name;el.append(s,txt.slice(i+name.length))}
 function shrink(file,mx){return new Promise(ok=>{const im=new Image();im.onload=()=>{const k=document.createElement('canvas'),s=Math.min(1,(mx||720)/Math.max(im.width,im.height));k.width=im.width*s;k.height=im.height*s;k.getContext('2d').drawImage(im,0,0,k.width,k.height);ok(k.toDataURL('image/jpeg',.8))};im.src=URL.createObjectURL(file)})}
 function openCard(id,x,y){const d=DATA.find(o=>o.id===id);if(!d)return;curId=id;
-setThanks($('ct'),d.t||fill(THX[0],d.n),d.n);$('cw').textContent='“'+(d.w||fill(WISH[0],d.n))+'”';$('cam').textContent=d.a!=null?'💝 Đã góp '+fmt(d.a):'';const ex=$('cex');ex.textContent='';(d.x||[]).forEach(e=>{const li=document.createElement('li');li.textContent=e.l+': '+e.v;ex.append(li)});
+setThanks($('ct'),d.t||fill(byId(THX,d.id),d.n),d.n);$('cw').textContent='“'+(d.w||fill(byId(WISH,d.id),d.n))+'”';$('cam').textContent=d.a!=null?'💝 Đã góp '+fmt(d.a):'';const ex=$('cex');ex.textContent='';(d.x||[]).forEach(e=>{const li=document.createElement('li');li.textContent=e.l+': '+e.v;ex.append(li)});
 const im=$('cimg');im.style.display=d.h?'block':'none';$('cdood').style.display=d.h?'none':'block';if(d.h)im.src='/img/'+d.id+'.jpg';
 $('del').hidden=!EDIT;$('card').classList.add('show');chime();burst(x,y)}
 $('cx').onclick=()=>$('card').classList.remove('show');
@@ -336,7 +339,7 @@ function roleOpts(t){if(t==='text'||t==='long')return[['','Không gắn'],['name
 if(t==='number')return[['','Không gắn'],['amount','Số tiền quyên góp (quyết định quả châu / hộp quà)']];
 if(t==='photo')return[['','Ảnh hiển thị công khai trên thẻ'],['proof','Ảnh chuyển khoản (chỉ admin xem)']];return null}
 function renderSite(){const c=CFG;if(!c)return;$('stt').textContent='🎄 '+c.siteTitle+' 🎄';$('sub').textContent=c.siteSub;document.title=c.siteTitle;
-const L=$('logos');L.textContent='';c.logos.forEach((lg,i)=>{if(lg)L.append(h('img',{src:'/fimg/'+lg,alt:'logo '+(i+1)}));else L.append(h('div',{className:'ph',textContent:'LOGO '+(i+1)}))})}
+const L=$('logos');L.textContent='';c.logos.slice(0,1).forEach((lg,i)=>{if(lg)L.append(h('img',{src:'/fimg/'+lg,alt:'logo '+(i+1)}));else L.append(h('div',{className:'ph',textContent:'LOGO'}))})}
 function openAbout(){const c=CFG;if(!c)return;$('abt').textContent=c.aboutTitle;$('abx').textContent=c.about;
 $('abl').textContent='🔴 Dưới '+fmt(c.giftMin)+': 1 quả châu trên cây thông\n🎁 Từ '+fmt(c.giftMin)+' trở lên: 1 hộp quà dưới gốc cây';$('about').classList.add('show')}
 $('aboutb').onclick=e=>{e.stopPropagation();openAbout()};
@@ -348,7 +351,7 @@ body.add(new THREE.Mesh(new THREE.BoxGeometry(w*1.03,ht*1.03,w*.18),m2),new THRE
 g.add(body);g.position.set(d.p[0],-.37+ht/2,d.p[2]);g.rotation.y=(hs%628)/100;body.userData={id:d.id,g,gift:true};orbs.push(body);tree.add(g)}
 function renderWall(){const list=[...DATA].reverse(),D=$('wtD'),M=$('wtM');D.textContent='';M.textContent='';
 if(!list.length){D.style.animation='none';D.append(h('div',{className:'wi',textContent:'Hãy là người đầu tiên gửi lời chúc yêu thương 💌'}));$('wallM').classList.remove('on');return}
-const tx=d=>(d.w||fill(WISH[0],d.n)).slice(0,140);
+const tx=d=>(d.w||fill(byId(WISH,d.id),d.n)).slice(0,140);
 for(let k=0;k<2;k++)list.forEach(d=>D.append(h('div',{className:'wi',onclick:e=>openCard(d.id,e.clientX,e.clientY)},h('b',{textContent:(d.k==='g'?'🎁 ':'🔴 ')+d.n}),tx(d))));
 D.style.animation='';D.style.animationDuration=Math.max(18,list.length*6)+'s';
 M.textContent=list.map(d=>(d.k==='g'?'🎁 ':'🔴 ')+d.n+': '+tx(d)).join('   ✦   ');M.style.animationDuration=Math.max(20,M.textContent.length*.2)+'s';$('wallM').classList.add('on')}
@@ -374,9 +377,9 @@ if(f)o.push(imgRow(()=>f.img,v=>f.img=v));
 else o.push(h('button',{className:'bt p',type:'button',textContent:'＋ Thêm mục mã QR',onclick:()=>{const n=newField('image');n.label='Mã QR chuyển khoản';const i=DR.fields.findIndex(x=>x.type==='photo');DR.fields.splice(i<0?DR.fields.length:i,0,n);renderB()}}));
 return o}
 function siteSec(){const L=h('div',{className:'ir'});
-DR.logos.forEach((lg,i)=>{if(lg)L.append(h('img',{className:'th2',src:'/fimg/'+lg,alt:''}),h('button',{className:'bt',type:'button',textContent:'Xóa logo '+(i+1),onclick:()=>{DR.logos[i]='';renderB()}}));
-else L.append(h('button',{className:'bt',type:'button',textContent:'＋ Logo '+(i+1),onclick:()=>{const f=h('input',{type:'file',accept:'image/*'});f.onchange=async()=>{if(!f.files[0])return;try{toast('Đang tải logo...');DR.logos[i]=await upLogo(f.files[0]);renderB()}catch(e){toast(e.message)}};f.click()}}))});
-return[h('h3',{className:'qh',textContent:'Trang chủ'}),h('div',{className:'ql',textContent:'3 logo ở góc trên (không chọn thì ẩn)'}),L,
+DR.logos.slice(0,1).forEach((lg,i)=>{if(lg)L.append(h('img',{className:'th2',src:'/fimg/'+lg,alt:''}),h('button',{className:'bt',type:'button',textContent:'Xóa logo',onclick:()=>{DR.logos[i]='';renderB()}}));
+else L.append(h('button',{className:'bt',type:'button',textContent:'＋ Chọn logo',onclick:()=>{const f=h('input',{type:'file',accept:'image/*'});f.onchange=async()=>{if(!f.files[0])return;try{toast('Đang tải logo...');DR.logos[i]=await upLogo(f.files[0]);renderB()}catch(e){toast(e.message)}};f.click()}}))});
+return[h('h3',{className:'qh',textContent:'Trang chủ'}),h('div',{className:'ql',textContent:'Logo ở góc trên bên trái (chưa chọn thì hiện ô LOGO). Nên dùng ảnh PNG nền trong suốt'}),L,
 fld('Tên trang',DR.siteTitle,v=>DR.siteTitle=v),fld('Dòng giới thiệu ngắn dưới tên trang',DR.siteSub,v=>DR.siteSub=v),
 fld('Tiêu đề cửa sổ giới thiệu (nút ℹ️)',DR.aboutTitle,v=>DR.aboutTitle=v),fld('Nội dung giới thiệu',DR.about,v=>DR.about=v,'textarea'),
 fld('Mức tối thiểu để nhận hộp quà (VNĐ). Thấp hơn mức này sẽ là quả châu',String(DR.giftMin),v=>DR.giftMin=parseInt(v.replace(/\D/g,''),10)||0),
